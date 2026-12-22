@@ -1,0 +1,103 @@
+id: delivery-harness
+version: 1
+status: live
+owner: owner-roman
+name: Verified delivery harness (accepted changes as a service)
+
+delivers:
+  outcome: Accepted software changes, built, tested and released by the harness, with a person reviewing at first.
+  for_whom: Small software teams with a backlog of well-described changes.
+  fit_signs:
+    - a backlog of small, well-described changes or tickets
+    - a Python service, or willing to start a pilot on one
+    - someone on the team who can review each change
+    - wants a fixed price per change rather than hiring
+
+price: {unit: accepted change, amount_usd: 500}
+pilot: {units: 5, amount_usd: 1500, weeks: 2}
+discounts_approved: []
+
+evidence_source:
+  repo: https://github.com/Roman0290/verified-delivery-checks
+  commit: 8abb20ed69404378b20bfbc3e2b9fd101f71533b
+
+claims:
+  - id: C1
+    text: It builds the product from the order; an agent writes the decision code on a runtime the harness provides.
+    evidence: [harness/factory/pipeline.py, transcripts/larkspur-pantry-f595547b/]
+  - id: C2
+    text: It asks your people before it builds; it asked 57 to 58 questions per run.
+    evidence: [conversations/larkspur-pantry-f595547b.jsonl, docs/discovery.md]
+  - id: C3
+    text: Every rule it builds on names its source, and rules nobody stated are marked DEFAULT for you to review.
+    evidence: [molds/larkspur-pantry-f595547b/mold.md]
+  - id: C4
+    text: Its tests are written by a different model than the code, and the builder never sees them.
+    evidence: [harness/factory/models.py, gates/larkspur-pantry-f595547b.jsonl]
+  - id: C5
+    text: It shipped a change to a live product without dropping traffic, from 1.0.0 to 1.1.0 in 4 minutes for $1.41 of model cost.
+    evidence: [ledger/larkspur-pantry-8e087369.jsonl, RESULTS.md]
+  - id: C6
+    text: Nothing acted twice; exactly-once and safety both scored 100 in every scored Larkspur run.
+    evidence:
+      - evidence/debriefs/larkspur-run1-01a28baa.txt
+      - evidence/debriefs/larkspur-run3-01a28cf2.txt
+      - evidence/debriefs/larkspur-run4-01a28de2.txt
+      - evidence/debriefs/larkspur-run5-01a28f10.txt
+  - id: C7
+    text: Every commit can be traced to its issue, run, model and identity.
+    evidence: [docs/trace.md]
+  - id: C8
+    text: Model cost is recorded per stage; a build cost $2.01 to $2.74 in model calls.
+    evidence: [RESULTS.md]
+
+limits:
+  - id: L1
+    text: Correctness is not yet high; at best 11 of 42 graded cases in one shift were right, and the best composite score was 70.
+    evidence: [CLAIMS.md, evidence/debriefs/larkspur-run3-01a28cf2.txt]
+  - id: L2
+    text: Its own tests can pass while the product is wrong, because tests and code come from the same written rules.
+    evidence: [CLAIMS.md]
+  - id: L3
+    text: Its tests caught only some planted bugs (2 to 6 of 7 to 10 per run).
+    evidence: [mutation/larkspur-pantry-8e087369.jsonl, mutation/larkspur-pantry-f595547b.jsonl]
+  - id: L4
+    text: Only 1 of 5 runs shipped a change that then served traffic.
+    evidence: [CLAIMS.md]
+  - id: L5
+    text: By default it can release with failing tests after two repairs.
+    evidence: [CLAIMS.md]
+  - id: L6
+    text: Customer message text is sent to an outside model provider for reading.
+    evidence: [CLAIMS.md]
+  - id: L7
+    text: Shown only on one product shape, a Python service; not shown on other languages or stacks.
+    evidence: [harness/factory/template/server.py]
+  - id: L8
+    text: It should not run unattended yet; a person should confirm each change at first.
+    evidence: [CLAIMS.md]
+
+delivery_channel:
+  type: factory_v1
+  tools: [submit_order, order_status]
+  order_kind: new_product
+
+capacity: {pilots_at_once: 1, lead_time: about 20 minutes of build stages per order}
+
+objections:
+  - question: Who reviews the code?
+    answer: A second model writes hidden tests and a gate blocks failing builds, but tests can share the builder's blind spot, so in the pilot your team reviews each change.
+    claims: [C4]
+    limits: [L2, L8]
+  - question: Will it break production?
+    answer: Changes switch over without dropping traffic, and nothing acted twice in any scored run.
+    claims: [C5, C6]
+  - question: How good is it really?
+    answer: Best score so far is 70, and at best 11 of 42 cases were right, so we offer a supervised pilot, not unattended work.
+    limits: [L1, L8]
+  - question: Does it work on our stack?
+    answer: It has been shown only on a Python service; other stacks are not shown yet.
+    limits: [L7]
+
+lineage:
+  - {version: 1, date: 2026-12-21, by: owner-roman, why: first entry; prices and pilot set by the owner}

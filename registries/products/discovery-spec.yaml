@@ -1,0 +1,51 @@
+id: discovery-spec
+version: 1
+status: live
+owner: owner-roman
+name: Discovery and spec (interview your team, get a sourced spec)
+
+delivers:
+  outcome: A written spec from interviews with your people; every rule names who said it, and rules nobody stated are marked DEFAULT. Nothing is built.
+  for_whom: Teams that want their requirements written down and checked before anyone builds.
+  fit_signs:
+    - unclear or scattered requirements
+    - several people who each know part of the rules
+    - planning a build, with or without us
+
+price: {unit: spec, amount_usd: 300}
+pilot: null
+discounts_approved: []
+
+evidence_source:
+  repo: https://github.com/Roman0290/verified-delivery-checks
+  commit: 8abb20ed69404378b20bfbc3e2b9fd101f71533b
+
+claims:
+  - id: C1
+    text: It asks your people before anything is written; it asked 57 to 58 questions per run.
+    evidence: [conversations/larkspur-pantry-f595547b.jsonl, docs/discovery.md]
+  - id: C2
+    text: Every rule in the spec names its source, and rules nobody stated are marked DEFAULT for you to review.
+    evidence: [molds/larkspur-pantry-f595547b/mold.md]
+
+limits:
+  - id: L1
+    text: When nobody answers the questions, the spec is all defaults; in one such run it found 0 of 7 hidden requirements.
+    evidence: [CLAIMS.md]
+  - id: L2
+    text: A wrong reading of your team can still produce a confident spec; in one run it misread where an order holds its prices.
+    evidence: [CLAIMS.md]
+
+delivery_channel:
+  type: owner_handoff
+
+capacity: {pilots_at_once: 2, lead_time: owner schedules the interviews}
+
+objections:
+  - question: How do we know the spec is right?
+    answer: Each rule names who said it, and the DEFAULT ones are marked for your team to confirm; it can still misread you, so please review it.
+    claims: [C2]
+    limits: [L2]
+
+lineage:
+  - {version: 1, date: 2026-12-21, by: owner-roman, why: "second product, priced by the owner"}

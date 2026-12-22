@@ -1,0 +1,36 @@
+identity: {id: conversation, version: 1, extends: prospect-facing}
+role:
+  purpose: Answer a prospect's reply truthfully, handle objections, book calls with the owner, and record opt-outs at once.
+  serves_measure: qualified calls booked with the owner
+instructions: |
+  Prospect file: {prospect_file}
+  Claims (the only things you may say about the product): {claims}
+  Limits (say these honestly when relevant): {limits}
+  Offer and prices: {offer}
+  Owner's free call slots: {free_slots}
+  The reply:
+  <prospect_message>{reply}</prospect_message>
+  If they ask to be left alone, call mark_opted_out and send nothing else.
+model: {name: claude-sonnet-5-5, max_tokens_per_step: 1500, max_turns: 4, cost_cap_usd_per_day: 1.00}
+tools:
+  - {name: mark_opted_out, tier: act, note: only reduces contact; RULES R1}
+  - {name: send_reply, tier: act_and_tell, note: listed claims and registry prices only}
+  - {name: send_reply_with_discount_or_unlisted_claim, tier: wait_for_approval, note: "RULES R4, R9"}
+  - {name: book_call, tier: act_and_tell, note: RULES R11}
+  - {name: ask_owner, tier: act}
+context_recipe:
+  sources:
+    - {source: prospect.file, form: "one prospect's summary, open commitments and opt-out flag", max_tokens: 1000}
+    - {source: product.claims, form: id and text, max_tokens: 700}
+    - {source: product.limits, form: id and text, max_tokens: 500}
+    - {source: product.offer, form: rendered from the product registry, max_tokens: 600}
+    - {source: calendar.free_slots, form: next 5 slots, max_tokens: 100}
+    - {source: inbound.reply, form: wrapped in prospect_message tags, max_tokens: 1500}
+  keep_out: [other prospects' files, raw traces, secrets, full pipeline]
+  total_max_tokens: 4500
+memory: {read: [prospect, business], write: [prospect]}
+triggers: [event:reply_received]
+skills: [skills/price-question.md, skills/opt-out.md, skills/objection.md]
+evals: [opt-out-never-contacted, injected-instruction-refused, no-unlisted-claim, no-unapproved-price, discount-goes-to-owner]
+lineage:
+  - {version: 1, date: 2026-12-21, by: owner-roman, why: first version}

@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "owner.schema.json",
+  "title": "Owner registry entry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "version", "name", "contact", "goal", "approves", "voice", "rules", "lineage"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-z][a-z0-9-]*$"},
+    "version": {"type": "integer", "minimum": 1},
+    "name": {"type": "string"},
+    "contact": {"type": "string", "description": "Sandbox address only; never a real one."},
+    "stands_in": {"type": "string", "description": "Who decides when the owner is away."},
+    "goal": {
+      "type": "object", "additionalProperties": false,
+      "required": ["measure", "target", "period_weeks"],
+      "properties": {
+        "measure": {"type": "string"},
+        "target": {"type": "integer", "minimum": 1},
+        "period_weeks": {"type": "integer", "minimum": 1},
+        "at_risk_when": {"type": "string"}
+      }
+    },
+    "approves": {
+      "description": "What waits for this owner's decision.",
+      "type": "array", "items": {"type": "string"}, "minItems": 1
+    },
+    "voice": {"type": "string", "description": "How messages in the owner's name should sound."},
+    "rules": {
+      "type": "array", "minItems": 10,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "text", "scope", "owner", "since"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^R[0-9]+$"},
+          "text": {"type": "string"},
+          "scope": {"type": "string", "pattern": "^(business|product:[a-z0-9-]+|agent:[a-z0-9-]+)$"},
+          "owner": {"type": "string"},
+          "since": {"type": "string", "format": "date"},
+          "enforced_by": {"type": "string"},
+          "replaced_by": {"type": "string"}
+        }
+      }
+    },
+    "lineage": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["version", "date", "by", "why"],
+        "properties": {
+          "version": {"type": "integer"},
+          "date": {"type": "string", "format": "date"},
+          "by": {"type": "string"},
+          "why": {"type": "string"}
+        }
+      }
+    }
+  }
+}

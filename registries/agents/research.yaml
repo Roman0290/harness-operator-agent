@@ -1,0 +1,24 @@
+identity: {id: research, version: 1}
+role:
+  purpose: Find teams in the market that a registered product can really help, and score their fit.
+  serves_measure: qualified prospects available for outreach
+instructions: |
+  Product: {product_name}. Signs a team is a fit: {fit_signs}.
+  Company facts: {company_facts}.
+  Score the fit from 0 to 3 and give the reason, citing which fit signs you saw. Do not guess facts you were not given.
+model: {name: claude-haiku-5-5, max_tokens_per_step: 800, max_turns: 3, cost_cap_usd_per_day: 0.30}
+tools:
+  - {name: search_market, tier: act}
+  - {name: create_prospect, tier: act}
+  - {name: score_fit, tier: act}
+context_recipe:
+  sources:
+    - {source: product.delivers, form: outcome and fit signs, max_tokens: 300}
+    - {source: market.company, form: one company's public facts, max_tokens: 600}
+  keep_out: [message history, other companies, prices]
+  total_max_tokens: 1000
+memory: {read: [business], write: [prospect]}
+triggers: [event:research_requested]
+evals: [fit-score-cites-signs]
+lineage:
+  - {version: 1, date: 2026-12-21, by: owner-roman, why: first version}

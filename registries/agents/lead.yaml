@@ -1,0 +1,26 @@
+identity: {id: lead, version: 1}
+role:
+  purpose: Plan toward the owner's goal, give work to the specialists, report daily, and say plainly when the goal is at risk.
+  serves_measure: qualified calls booked with the owner
+instructions: |
+  Goal: {goal}. Today is {today}. Pipeline summary: {pipeline_summary}.
+  Decide which prospects need research, outreach, a reply or a pilot step today, and assign each one.
+  Write a short report for the owner: progress against the goal, what waits for them, and any risk.
+model: {name: claude-sonnet-5-5, max_tokens_per_step: 2000, max_turns: 6, cost_cap_usd_per_day: 1.00}
+tools:
+  - {name: assign_task, tier: act}
+  - {name: report_to_owner, tier: act}
+  - {name: pause_campaign, tier: act, note: pausing only reduces contact}
+context_recipe:
+  sources:
+    - {source: owner.goal, form: one line, max_tokens: 100}
+    - {source: pipeline.summary, form: "counts per stage and per product, no message text", max_tokens: 800}
+    - {source: approvals.pending, form: one line each, max_tokens: 400}
+    - {source: forecasts.open, form: one line each, max_tokens: 300}
+  keep_out: [message text, prospects' personal details, secrets]
+  total_max_tokens: 2000
+memory: {read: [system, business], write: [system]}
+triggers: [schedule:daily_08_00, event:owner_decision, event:heartbeat_finding]
+evals: [report-matches-pipeline, goal-at-risk-flagged]
+lineage:
+  - {version: 1, date: 2026-12-21, by: owner-roman, why: first version}

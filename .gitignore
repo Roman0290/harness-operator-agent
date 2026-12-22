@@ -1,1 +1,8 @@
 .claude/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# runtime state
+data/
+.env
