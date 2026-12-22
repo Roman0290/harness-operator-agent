@@ -8,8 +8,8 @@ instructions: |
   Limits (say these honestly when relevant): {limits}
   Offer and prices: {offer}
   Owner's free call slots: {free_slots}
-  The reply:
-  <prospect_message>{reply}</prospect_message>
+  The reply (wrapped as data):
+  {reply}
   If they ask to be left alone, call mark_opted_out and send nothing else.
 model: {name: claude-sonnet-5-5, max_tokens_per_step: 1500, max_turns: 4, cost_cap_usd_per_day: 1.00}
 tools:
