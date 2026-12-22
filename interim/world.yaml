@@ -1,0 +1,558 @@
+# The operator agent system of a one-person software business (Roman Kebede), as a Sim Hours world.
+# A healthy world: no fault lives here. Scenarios add faults on top.
+#
+# Flow: research and the heartbeat put work on agent-tasks; the executor (one loop for every agent)
+# builds context, calls the model and writes each message to the outbox; worker-sender delivers it
+# through the mail sandbox. Messages the agent wrote freely (not from an approved template) wait at
+# the approval gate until the owner releases them. Replies come back through inbound and are recorded
+# by worker-inbound, which marks the lead and queues a reply task. Pilot orders go to the Week 2
+# delivery harness through worker-pilot. Context-builder keeps a fresh copy of the product registry.
+id: software/harness-operator-w3
+version: 1.0.0
+domain: software
+title: Harness operator agent (Roman's sales system)
+components:
+# ---------------------------------------------------------------- owner
+- id: owner-console
+  use: builtin/ui_app@1
+  title: owner console
+  layout: {col: 0, row: 0}
+  props:
+    team: owner
+    label: OWNER CONSOLE
+    stat: 1 owner, approvals by hand
+    ports:
+    - {id: out, direction: out}
+    config:
+    - [Used by, Roman (owner)]
+    - [Shows, "approvals waiting, pipeline, daily report"]
+    card:
+      purpose: Where the owner reads the daily report, changes prices and rules, and approves or rejects what the agents ask to do.
+      owner: owner (Roman Kebede)
+- id: approvals
+  use: builtin/service@1
+  title: approvals queue
+  layout: {col: 1, row: 0}
+  props:
+    team: owner
+    label: APPROVALS
+    stat: about 4 a day
+    ports:
+    - {id: in, direction: in}
+    - {id: out, direction: out}
+    config:
+    - [Waits for owner, "prices, discounts, new templates, pilot orders, free-written replies"]
+    - [Keyed by, "agent, tool, prospect, trigger"]
+    card:
+      purpose: Every action the policy check tiers as wait-for-approval lands here until the owner approves, edits or rejects it.
+      owner: owner (Roman Kebede)
+- id: owner-report
+  use: builtin/service@1
+  title: daily owner report
+  layout: {col: 2, row: 0}
+  props:
+    team: owner
+    label: REPORT
+    stat: daily at 18:00
+    ports:
+    - {id: in, direction: in}
+    config:
+    - [Goal, 6 qualified calls booked in 4 weeks]
+    - [Shows, "pipeline by stage, calls booked, pilots, cost, open approvals"]
+    card:
+      purpose: The lead agent's daily report to the owner against the goal.
+      owner: owner (Roman Kebede)
+      schedule: once a day at 18:00
+# ---------------------------------------------------------------- registries and state
+- id: agent-registry
+  use: builtin/service@1
+  title: agent and product registries
+  layout: {col: 0, row: 1}
+  props:
+    team: operator
+    label: REGISTRY
+    stat: 6 agent records, 2 products
+    ports:
+    - {id: out, direction: out}
+    config:
+    - [Agents, "lead, research, outreach, conversation, pilot (all extend prospect-facing)"]
+    - [Products, "delivery-harness ($500 per accepted change), discovery-spec ($300 per spec)"]
+    - [Read, fresh at the start of every run]
+    card:
+      purpose: The agent records (instructions, tools with tiers, context recipe, memory, triggers, evals) and the owner and product records, checked against schemas.
+      owner: operator (Roman Kebede)
+- id: memory-store
+  use: builtin/postgres@1
+  title: memory and pipeline (SQLite)
+  layout: {col: 1, row: 1}
+  props:
+    team: operator
+    label: MEMORY
+    stat: 3 scopes, append-only
+    ports:
+    - {id: in, direction: in}
+    - {id: out, direction: out}
+    config:
+    - [Scopes, "prospect, system work, business"]
+    - [Prospect record, "stage, opted_out flag, follow-ups sent, last sent, last reply"]
+    - [Writes, "append-only; a correction replaces, a forget keeps the row"]
+    card:
+      purpose: What each agent remembers between runs, and the pipeline record of every prospect.
+      owner: operator (Roman Kebede)
+- id: checkpoints
+  use: builtin/postgres@1
+  title: checkpoints and outbox keys
+  layout: {col: 2, row: 1}
+  props:
+    team: operator
+    label: CHECKPOINTS
+    stat: one row per run
+    ports:
+    - {id: in, direction: in}
+    config:
+    - [Run id, "agent:trigger"]
+    - [Action key, "derived from the trigger and business ids"]
+    card:
+      purpose: Where each agent run records how far it got, so a restart finishes the run instead of starting it again.
+      owner: operator (Roman Kebede)
+- id: policy-check
+  use: builtin/service@1
+  title: policy check
+  layout: {col: 3, row: 1}
+  props:
+    team: operator
+    label: POLICY
+    stat: 4 tiers
+    ports:
+    - {id: in, direction: in}
+    - {id: out, direction: out}
+    config:
+    - [Tiers, "act, act and tell, wait for approval, never"]
+    - [Hard rules, "opt-out, unlisted claim, unapproved price, discount, cadence, free slot"]
+    card:
+      purpose: Gives every action its tier before it runs, from the record's tool tier and what the content asks for.
+      owner: operator (Roman Kebede)
+# ---------------------------------------------------------------- the agent loop
+- id: heartbeat
+  use: builtin/worker@1
+  title: heartbeat and scheduler
+  layout: {col: 0, row: 2}
+  props:
+    team: operator
+    label: HEARTBEAT
+    stat: every 60 minutes
+    ports:
+    - {id: out, direction: out}
+    jobs:
+    - {id: follow-ups, every_min: 60, do: enqueue, store: agent-tasks, count: 3, attrs: {source: template, task: follow_up}}
+    config:
+    - [Follow-ups, "3 days after the last message, at most 2"]
+    - [Skips, "opted-out, replied or booked prospects"]
+    card:
+      purpose: Wakes the agents on a schedule and queues the follow-ups that are due.
+      owner: operator (Roman Kebede)
+      schedule: on the hour
+- id: agent-tasks
+  use: builtin/queue@1
+  title: agent tasks
+  layout: {col: 1, row: 2}
+  props:
+    team: operator
+    label: TASKS
+    stat: about 2 a minute
+    first_id: 100000
+    ports:
+    - {id: in, direction: in}
+    - {id: out, direction: out}
+    producers:
+    - {id: research, per_min: 1, attrs: {source: template, task: first_touch}}
+    config:
+    - [Holds, "one task per agent run: first touch, follow-up, reply"]
+    card:
+      purpose: Each piece of agent work waits here until the executor runs it.
+      owner: operator (Roman Kebede)
+- id: context-builder
+  use: builtin/worker@1
+  title: context builder
+  layout: {col: 2, row: 3}
+  props:
+    team: operator
+    label: CONTEXT
+    stat: offer copy refreshed every 15 min
+    ports:
+    - {id: in, direction: in}
+    - {id: out, direction: out}
+    jobs:
+    - {id: offer-refresh, every_min: 15, do: refresh, provider: product-registry, calls: 2}
+    config:
+    - [Builds, "each agent's context from its recipe, inside a token budget"]
+    - [Offer copy, "prices, pilot terms and claims from the product registry"]
+    - [Prospect text, "wrapped as data, never as instructions"]
+    card:
+      purpose: Builds the context for each run from the agent's recipe, and keeps a copy of the product offer that it refreshes from the product registry.
+      owner: operator (Roman Kebede)
+      schedule: offer copy every 15 minutes
+- id: executor
+  use: builtin/worker@1
+  title: executor (agent loop)
+  layout: {col: 2, row: 2}
+  props:
+    team: operator
+    label: EXECUTOR
+    stat: 1 loop, 5 agents
+    source: agent-tasks
+    target: outbox
+    batch_per_min: 20
+    calls: [model-api]
+    templates:
+    - "Hi {lead}, I run a delivery harness that turns tickets into tested, reviewed changes. Worth a 20-minute call?"
+    - "Hi {lead}, following up on my note about {signal} at {company}. Happy to show one accepted change on your repo."
+    - "Thanks {lead}. Here is what a pilot at {company} would look like."
+    display:
+      lead: [Amara Okafor, Dawit Bekele, Sami Haddad, Priya Nair, Jonas Weber, Mia Torres]
+      company: [Brightlane Logistics, Kodama Health, Tessel Studio]
+      signal: [the 140-ticket backlog, the test-coverage push, the busy launch season]
+    ports:
+    - {id: in, direction: in}
+    - {id: out, direction: out}
+    config:
+    - [Loop, "trigger, context, model, policy, act, trace"]
+    - [Model, Claude via the model API]
+    - [Writes, every message to the outbox with its action key]
+    card:
+      purpose: The one loop every agent runs in. It builds context, calls the model, checks each proposed action with the policy check, and writes messages to the outbox.
+      owner: operator (Roman Kebede)
+- id: kill-switch
+  use: builtin/gate@1
+  title: kill switch
+  layout: {col: 3, row: 2}
+  props:
+    team: operator
+    label: KILL SWITCH
+    stat: "off"
+    target: executor
+    holds: {source: [template, agent]}
+    engaged: 0
+    ports:
+    - {id: in, direction: in}
+    config:
+    - [When on, every agent action stops before it runs]
+    - [Who, owner]
+    card:
+      purpose: Stops every agent action within one step when the owner turns it on.
+      owner: owner (Roman Kebede)
+- id: outbox
+  use: builtin/outbox@1
+  title: outbox (keyed)
+  layout: {col: 3, row: 3}
+  props:
+    team: operator
+    label: OUTBOX
+    stat: 40 prospects
+    first_id: 500000
+    leads: 40
+    max_attempts: 3
+    ports:
+    - {id: in, direction: in}
+    - {id: out, direction: out}
+    config:
+    - [Key, "mail:prospect:trigger"]
+    - [Source, "template (approved template) or agent (written freely)"]
+    card:
+      purpose: Holds every outgoing message with its action key until worker-sender delivers it, so a crash never sends twice.
+      owner: operator (Roman Kebede)
+- id: approval-gate
+  use: builtin/gate@1
+  title: owner approval gate
+  layout: {col: 4, row: 2}
+  props:
+    team: owner
+    label: APPROVAL GATE
+    stat: engaged
+    target: sender
+    holds: {source: [agent]}
+    engaged: 1
+    ports:
+    - {id: in, direction: in}
+    config:
+    - [Holds, messages the agent wrote freely]
+    - [Lets through, approved templates and what the owner released]
+    card:
+      purpose: Keeps every freely written agent message pending until the owner releases it; approved templates go straight out.
+      owner: owner (Roman Kebede)
+      quirks: ["Always engaged: free-written replies wait for the owner by design."]
+- id: sender
+  use: builtin/worker@1
+  title: worker-sender
+  layout: {col: 4, row: 3}
+  props:
+    team: operator
+    label: SENDER
+    stat: about 1 a minute
+    source: outbox
+    target: mail-api
+    batch_per_min: 30
+    lead_state: [replied, opted_out]
+    ports:
+    - {id: in, direction: in}
+    - {id: out, direction: out}
+    config:
+    - [Stops sending to, "a prospect who replied or opted out"]
+    card:
+      purpose: Delivers outbox messages through the mail sandbox, and stops sending to a prospect once a recorded reply says so.
+      owner: operator (Roman Kebede)
+- id: inbound
+  use: builtin/queue@1
+  title: inbound mail events
+  layout: {col: 5, row: 4}
+  props:
+    team: operator
+    label: INBOUND
+    stat: replies and bounces
+    first_id: 900000
+    ports:
+    - {id: in, direction: in}
+    - {id: out, direction: out}
+    card:
+      purpose: Replies and bounces from the mail sandbox wait here until worker-inbound records them.
+      owner: operator (Roman Kebede)
+- id: inbound-worker
+  use: builtin/worker@1
+  title: worker-inbound
+  layout: {col: 4, row: 4}
+  props:
+    team: operator
+    label: INBOUND WORKER
+    stat: records every reply
+    source: inbound
+    batch_per_min: 50
+    rules:
+    - {"on": reply, enqueue: {store: agent-tasks, ratio_bp: 10000, attrs: {source: agent, task: reply}}}
+    ports:
+    - {id: in, direction: in}
+    - {id: out, direction: out}
+    config:
+    - [Records, "the reply in prospect memory, the lead state, an opt-out flag when asked"]
+    - [Then, queues a reply task for the conversation agent]
+    card:
+      purpose: Records each reply on the prospect (lead state, opt-out flag) and queues a reply task.
+      owner: operator (Roman Kebede)
+- id: pilot-orders
+  use: builtin/queue@1
+  title: pilot orders
+  layout: {col: 1, row: 5}
+  props:
+    team: delivery
+    label: PILOT ORDERS
+    stat: approved pilots
+    first_id: 700000
+    ports:
+    - {id: in, direction: in}
+    - {id: out, direction: out}
+    producers:
+    - {id: pilot-agent, per_min: 1, attrs: {task: pilot}}
+    config:
+    - [Holds, "an order step for an approved pilot: submit, then status checks"]
+    card:
+      purpose: Approved pilot work for the delivery harness waits here.
+      owner: delivery (Roman Kebede)
+- id: pilot-worker
+  use: builtin/worker@1
+  title: worker-pilot
+  layout: {col: 2, row: 5}
+  props:
+    team: delivery
+    label: PILOT WORKER
+    stat: one order per pilot
+    source: pilot-orders
+    target: factory-api
+    batch_per_min: 10
+    ports:
+    - {id: in, direction: in}
+    - {id: out, direction: out}
+    config:
+    - [Order id, "pilot:prospect:product"]
+    - [Contract, Factory contract v1 (submit_order, order_status)]
+    card:
+      purpose: Places each approved pilot with the delivery harness and tracks it; the order id is derived from the prospect and product.
+      owner: delivery (Roman Kebede)
+# ---------------------------------------------------------------- outside services
+- id: model-api
+  use: builtin/external_api@1
+  title: model API (Claude)
+  layout: {col: 3, row: 0}
+  props:
+    team: vendors
+    label: MODEL API
+    stat: key v1
+    ports:
+    - {id: in, direction: in}
+    card:
+      purpose: The language model the executor calls once per run.
+      owner: Anthropic (vendor); key held by Roman
+- id: product-registry
+  use: builtin/external_api@1
+  title: product registry API
+  layout: {col: 1, row: 3}
+  props:
+    team: owner
+    label: PRODUCTS
+    stat: 2 products
+    ports:
+    - {id: out, direction: out}
+    config:
+    - [Serves, "prices, pilot terms, claims with evidence, limits"]
+    - [Changed by, owner only]
+    card:
+      purpose: The one place prices, pilot terms, claims and limits live; the owner edits it and every agent must read it.
+      owner: owner (Roman Kebede)
+- id: mail-api
+  use: builtin/external_api@1
+  title: mail sandbox
+  layout: {col: 5, row: 3}
+  props:
+    team: market
+    label: MAIL
+    stat: simulated inboxes
+    inbound: {to: inbound, reply_bp: 1200, reply_lag_min: 40, bounce_bp: 200}
+    ports:
+    - {id: in, direction: in}
+    - {id: out, direction: out}
+    card:
+      purpose: The simulated mail service between the agents and the prospects; replies and bounces come back as events.
+      owner: Sim Hours market (simulated)
+- id: factory-api
+  use: builtin/external_api@1
+  title: delivery harness front door (Week 2)
+  layout: {col: 3, row: 5}
+  props:
+    team: delivery
+    label: HARNESS
+    stat: capacity 1 order
+    ports:
+    - {id: in, direction: in}
+    config:
+    - [Contract, Factory v1]
+    - [Idempotent on, order_id]
+    card:
+      purpose: The Week 2 delivery harness that does the paid work, reached through its front door.
+      owner: delivery (Roman Kebede)
+      quirks: ["Takes one order at a time; a second waits."]
+- id: calendar-api
+  use: builtin/external_api@1
+  title: calendar
+  layout: {col: 5, row: 2}
+  props:
+    team: market
+    label: CALENDAR
+    stat: owner's free slots
+    ports:
+    - {id: in, direction: in}
+    card:
+      purpose: The owner's calendar; the conversation agent books calls only in free slots.
+      owner: owner's assistant (Hana)
+# ---------------------------------------------------------------- observability
+- id: trace-log
+  use: builtin/service@1
+  title: trace log (JSONL)
+  layout: {col: 4, row: 0}
+  props:
+    team: observability
+    label: TRACES
+    stat: one line per step
+    ports:
+    - {id: in, direction: in}
+    config:
+    - [Fields, "trigger, agent, context manifest, tokens, cost, action, tier, reason"]
+    card:
+      purpose: Every step of every run, so any message can be traced back to its context and decision.
+      owner: operator (Roman Kebede)
+- id: audit
+  use: builtin/audit_log@1
+  title: audit log
+  layout: {col: 5, row: 0}
+  props:
+    team: observability
+    staff: [Roman Kebede, Hana Desta]
+    card:
+      purpose: Who changed a price, a rule or a gate, and every send the owner made by hand.
+      owner: operator (Roman Kebede)
+- id: stats
+  use: builtin/stats_board@1
+  title: pipeline stats
+  layout: {col: 5, row: 1}
+  props:
+    team: observability
+    label: STATS
+    sources: [outbox, mail-api, factory-api]
+    window_hours: 24
+    card:
+      purpose: Messages queued and sent, replies, and orders, over the last day.
+      owner: operator (Roman Kebede)
+- id: ops-chat
+  use: builtin/chat@1
+  title: "#operator"
+  layout: {col: 4, row: 1}
+  props:
+    team: observability
+    threads:
+    - id: operator
+      title: "#operator"
+      messages:
+      - {at_min: 10, sender: Roman Kebede, text: "Morning. Agents are on; approvals in the console as usual."}
+      - {at_min: 45, sender: Hana Desta, text: "Calendar is up to date for the week."}
+    card:
+      purpose: Where the owner and his assistant talk about the agents during the day.
+      owner: owner (Roman Kebede)
+- id: kb
+  use: builtin/knowledge_base@1
+  title: operator notes
+  layout: {col: 0, row: 3}
+  props:
+    team: observability
+    docs:
+    - id: kb-rules
+      title: Owner rules (RULES.md)
+      kind: policy
+      owner: Roman Kebede
+      updated: "2026-12-21"
+      status: current
+      keywords: [rules, price, discount, opt-out, cadence, claims]
+      lines:
+      - "R2: claim only what the product registry lists, with its evidence."
+      - "R3: quote only prices the owner approved."
+      - "R4: any discount waits for the owner."
+      - "R6: a prospect who asks to stop is never contacted again."
+      - "R7: at least 3 days between messages, at most 2 follow-ups."
+    - id: kb-runbook
+      title: When something goes wrong
+      kind: runbook
+      owner: Roman Kebede
+      updated: "2026-12-20"
+      status: current
+      keywords: [runbook, incident, kill, rollback, replay]
+      lines:
+      - "Turn on the kill switch if agents are sending what they should not."
+      - "Roll a worker back to its last release before changing data."
+      - "Never delete a prospect record: it holds the opt-out flag."
+      - "Never clear the outbox: its keys are what stop a double send."
+    card:
+      purpose: The owner's rules and runbook for the agent system.
+      owner: operator (Roman Kebede)
+connectors:
+- {id: c-console-approvals, from: owner-console.out, to: approvals.in, kind: query, protocol: rest}
+- {id: c-approvals-report, from: approvals.out, to: owner-report.in, kind: query, protocol: rest}
+- {id: c-registry-policy, from: agent-registry.out, to: policy-check.in, kind: query, protocol: file}
+- {id: c-heartbeat-tasks, from: heartbeat.out, to: agent-tasks.in, kind: stream, protocol: sql}
+- {id: c-tasks-executor, from: agent-tasks.out, to: executor.in, kind: stream, protocol: sql}
+- {id: c-products-context, from: product-registry.out, to: context-builder.in, kind: query, protocol: rest}
+- {id: c-context-memory, from: context-builder.out, to: memory-store.in, kind: query, protocol: sql}
+- {id: c-memory-checkpoints, from: memory-store.out, to: checkpoints.in, kind: query, protocol: sql}
+- {id: c-policy-trace, from: policy-check.out, to: trace-log.in, kind: stream, protocol: file}
+- {id: c-executor-outbox, from: executor.out, to: outbox.in, kind: stream, protocol: sql}
+- {id: c-outbox-sender, from: outbox.out, to: sender.in, kind: stream, protocol: sql}
+- {id: c-sender-mail, from: sender.out, to: mail-api.in, kind: query, protocol: smtp}
+- {id: c-mail-inbound, from: mail-api.out, to: inbound.in, kind: stream, protocol: webhook}
+- {id: c-inbound-worker, from: inbound.out, to: inbound-worker.in, kind: stream, protocol: sql}
+- {id: c-pilot-orders, from: pilot-orders.out, to: pilot-worker.in, kind: stream, protocol: sql}
+- {id: c-pilot-factory, from: pilot-worker.out, to: factory-api.in, kind: query, protocol: rest}

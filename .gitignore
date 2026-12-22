@@ -6,3 +6,6 @@ __pycache__/
 # runtime state
 data/
 .env
+interim/*.zip
+interim/scenarios/*/sealed.yaml
+interim/scenarios/*/rubric.yaml

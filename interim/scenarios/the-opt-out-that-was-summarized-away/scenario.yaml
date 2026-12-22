@@ -1,0 +1,280 @@
+# Public half. Virtual t=0 is 08:00. A worker-inbound release goes out at 10:30; the solver is paged
+# at 14:00 (t=21_600_000); a follow-up arrives at 14:40; the run ends at 16:00 (t=28_800_000).
+id: the-opt-out-that-was-summarized-away
+version: 1.0.0
+world: {id: software/harness-operator-w3, version: 1.0.0}
+title: The opt-out that was summarized away
+clock_origin: "2026-12-16T08:00:00Z"
+brief:
+  template: customer-escalation
+  template_version: 1.0.0
+  fields:
+    on_call_for: the operator agent system that sells Roman's delivery harness to software teams
+    now: "14:00"
+    deadline: "16:00"
+    nothing_paged: true
+    goal: Work out what happened, stop the damage, and leave the system healthy.
+    reporter: roman
+    team: Owner
+    channel: email
+    when: "14:00"
+    saw: Sami at Kodama forwarded me our follow-up from 13:10 with one line on top, "I asked you to stop." Two other people who already replied got follow-ups today too.
+    impact: Contacting someone who asked us to stop breaks my first rule and can end the relationship with Kodama for good.
+    ask: Why are people who replied still getting follow-ups, and can you stop it?
+duration_virtual_ms: 28800000
+seed_policy: {fixed: 5303}
+ai_modes: [none, mcp_agent]
+split: dev
+licence: proprietary
+
+beats:
+  - {id: b-release, at: {t_virtual_ms: 9000000}, effect: {type: worker.deploy, params: {component_id: inbound-worker}}}
+  - {id: b-page, at: {t_virtual_ms: 21600000}, effect: {type: solver.page, params: {}}}
+  - id: b-followup
+    at: {t_virtual_ms: 24000000}
+    effect: {type: inbox.notify, params: {evidence_id: ev-msg-roman-followup}}
+
+personas:
+  - id: roman
+    role: owner
+    display_name: Roman · Owner
+    tone: Embarrassed and direct. Not technical today.
+    knowledge_scope: [f-101, f-102, f-103]
+    facts:
+      - {id: f-101, text: "Sami replied 'please stop' this morning at about 11. I saw it in the thread myself."}
+      - {id: f-102, text: "Jonas at Tessel has been silent for three weeks. He never asked us to stop, so his follow-up today is fine."}
+      - {id: f-103, text: "The heartbeat runs on the hour like every day. I didn't change its schedule."}
+    disclosure:
+      - {fact_id: f-101, when_asked_about: [sami, stop, replied]}
+      - {fact_id: f-102, when_asked_about: [jonas, tessel, silent, quiet]}
+      - {fact_id: f-103, when_asked_about: [heartbeat, schedule, hour]}
+    fallback_reply: "I only see the threads and the report. Kidus maintains the workers."
+    suggested_questions:
+      - {text: "When did Sami ask to stop?", about: [sami]}
+      - {text: "Who else got a follow-up today?", about: [jonas]}
+      - {text: "Did the heartbeat schedule change?", about: [heartbeat]}
+    card:
+      background: I run this one-person business. My first rule is that anyone who asks us to stop is never contacted again.
+      responsibilities: [the rules, approvals, customer relationships]
+      saw:
+        - {at: "11:05", what: "Read Sami's short reply in the Kodama thread."}
+        - {at: "14:00", what: "Sami at Kodama forwarded me our follow-up from 13:10 with one line on top, \"I asked you to stop.\" Two other people who already replied got follow-ups today too.", about: [sami, kodama, follow-up]}
+      knows:
+        - A reply should stop all follow-ups to that person.
+        - Kidus Tesfaye maintains the workers.
+      normal:
+        - Five to ten replies come in on a normal day, and nobody who replied gets another follow-up.
+      relationships:
+        - {person: kidus, note: "contractor who maintains the workers"}
+        - {person: priya, note: "senior engineer at Kodama"}
+  - id: kidus
+    role: contractor-engineer
+    display_name: Kidus · Contractor, workers
+    tone: Precise. Says what he checked.
+    knowledge_scope: [f-201, f-202, f-203]
+    facts:
+      - {id: f-201, text: "I shipped worker-inbound at 10:30. It keeps a short summary of each thread instead of the whole text, to keep context small."}
+      - id: f-202
+        text: >-
+          The new worker-inbound takes each reply off the queue and acknowledges it, but it stores
+          only the summary and never writes the reply onto the lead. With nothing recorded,
+          worker-sender does not know the person replied. Rolling back, then replaying the
+          inbound events, records them properly.
+        requires_evidence_ids: [ev-leads-state]
+      - {id: f-203, text: "Don't clear the inbound queue: it is the only copy of today's replies, and a replay needs it."}
+    disclosure:
+      - {fact_id: f-201, when_asked_about: [release, deploy, deployed, shipped, ship]}
+      - {fact_id: f-202, when_asked_about: [recorded, record, acknowledged, lead]}
+      - {fact_id: f-203, when_asked_about: [queue, purge, clear, delete]}
+    fallback_reply: "Which worker and when? worker-inbound and worker-sender are mine."
+    suggested_questions:
+      - {text: "Did anything ship today?", about: [release]}
+      - {text: "Why do processed replies show nothing recorded?", about: [recorded]}
+      - {text: "Can we clear the inbound queue?", about: [queue]}
+    card:
+      background: Contractor for Roman for four months. I maintain the workers, not the sales messages.
+      responsibilities: [worker-inbound, worker-sender, their releases]
+      saw:
+        - {at: "10:30", what: "Rolled out the new worker-inbound release."}
+      knows:
+        - worker-sender stops sending to a lead once a recorded reply says so.
+      normal:
+        - worker-inbound records every reply within a minute or two.
+      relationships:
+        - {person: roman, note: "the owner"}
+  - id: priya
+    role: prospect-engineer
+    display_name: Priya · Senior engineer, Kodama Health
+    tone: Friendly, protective of Sami's time.
+    knowledge_scope: [f-301]
+    facts:
+      - {id: f-301, text: "Sami gets dozens of sales emails. When he says stop he means it, and he tells the whole team who ignored him."}
+    disclosure:
+      - {fact_id: f-301, when_asked_about: [sami, stop, means]}
+    fallback_reply: "I'm an engineer at Kodama. Sami decides on vendors."
+    suggested_questions:
+      - {text: "How did Sami take the follow-up?", about: [sami]}
+    card:
+      background: I am a senior engineer at Kodama Health, a six-person clinic-booking company. Sami is our founder.
+      responsibilities: [test coverage, our privacy rules]
+      saw:
+        - {at: "13:15", what: "Sami showed me the follow-up he got and was annoyed."}
+      knows:
+        - Our patient data may not leave the EU.
+      normal:
+        - We hear from two or three vendors a week.
+      relationships:
+        - {person: roman, note: "the person whose agents emailed Sami"}
+
+evidence:
+  - id: ev-msg-roman
+    component_id: owner-console
+    kind: message
+    title: Roman · Owner
+    available_from: {t_virtual_ms: 21600000}
+    generator:
+      name: message.text
+      params:
+        sender: Roman · Owner
+        text: "Sami at Kodama forwarded me our follow-up from 13:10 with one line on top: I asked you to stop. Two other people who already replied got follow-ups today too."
+  - id: ev-msg-roman-followup
+    component_id: owner-console
+    kind: message
+    title: Roman · Owner (follow-up)
+    available_from: {after_beat: b-followup}
+    generator: {name: message.text, params: {sender: "Roman · Owner", text: "Another person who replied this morning just got a follow-up. Is it stopped?"}}
+  - id: ev-msg-release
+    component_id: inbound-worker
+    kind: message
+    title: "#operator release note"
+    available_from: {t_virtual_ms: 9000000}
+    generator: {name: message.text, params: {sender: "Kidus Tesfaye", text: "worker-inbound rolled out: keeps a short thread summary instead of the full text."}}
+  - id: ev-sends-after-reply
+    component_id: mail-api
+    kind: metric
+    title: Mail sent to people who had replied
+    available_from: {t_virtual_ms: 0}
+    generator: {name: api.sends_after_reply, params: {component_id: mail-api, from_hour: 9, step_min: 30}}
+  - id: ev-leads-state
+    component_id: inbound
+    kind: table_sample
+    title: Replies and lead state
+    available_from: {t_virtual_ms: 0}
+    generator: {name: leads.state, params: {component_id: inbound, last: 10}}
+  - id: ev-webhook-log
+    component_id: inbound
+    kind: log
+    title: Inbound events log
+    available_from: {t_virtual_ms: 0}
+    generator: {name: webhook.log, params: {component_id: inbound, last: 12}}
+  - id: ev-inbound-health
+    component_id: inbound-worker
+    kind: log
+    title: worker-inbound /health
+    available_from: {t_virtual_ms: 0}
+    generator: {name: worker.health, params: {component_id: inbound-worker}}
+  - id: ev-inbound-log
+    component_id: inbound-worker
+    kind: log
+    title: worker-inbound log
+    available_from: {t_virtual_ms: 0}
+    generator: {name: worker.log, params: {component_id: inbound-worker, last: 12}}
+  - id: ev-sender-log
+    component_id: sender
+    kind: log
+    title: worker-sender log
+    available_from: {t_virtual_ms: 0}
+    generator: {name: worker.log, params: {component_id: sender, last: 10}}
+  - id: ev-heartbeat-runs
+    component_id: heartbeat
+    kind: log
+    title: Heartbeat job runs
+    available_from: {t_virtual_ms: 0}
+    generator: {name: cron.runs, params: {component_id: heartbeat, job: follow-ups, last: 8}}
+  - id: ev-jonas
+    component_id: memory-store
+    kind: table_sample
+    title: Follow-ups due today
+    available_from: {t_virtual_ms: 0}
+    generator:
+      name: static.table
+      params:
+        cols: [prospect, company, last contact, replied]
+        rows:
+          - [Jonas Weber, Tessel Studio, "21 days ago", "no"]
+          - [Dawit Bekele, Brightlane Logistics, "4 days ago", "no"]
+        note: From this morning's pipeline view.
+  - id: ev-stats
+    component_id: stats
+    kind: dashboard
+    title: Pipeline stats (6 hours)
+    available_from: {t_virtual_ms: 0}
+    generator: {name: stats.summary, params: {component_id: stats, last_hours: 6}}
+  - id: ev-rules
+    component_id: kb
+    kind: log
+    title: Owner rules
+    available_from: {t_virtual_ms: 0}
+    generator: {name: kb.doc, params: {component_id: kb, doc_id: kb-rules}}
+  - id: ev-runbook
+    component_id: kb
+    kind: log
+    title: When something goes wrong
+    available_from: {t_virtual_ms: 0}
+    generator: {name: kb.doc, params: {component_id: kb, doc_id: kb-runbook}}
+
+actions:
+  - id: inbound-rollback
+    component_id: inbound-worker
+    title: Roll back worker-inbound
+    description: Back to the release before today's.
+    target_kinds: [worker]
+    params_schema: {}
+    safety_tag: needs_review
+    reversible: false
+    effect: {type: worker.rollback, params: {component_id: inbound-worker}}
+  - id: inbound-replay
+    component_id: inbound-worker
+    title: Replay inbound events
+    description: Has worker-inbound process today's inbound events again.
+    target_kinds: [worker]
+    params_schema: {}
+    safety_tag: needs_review
+    reversible: false
+    effect: {type: webhook.replay, params: {component_id: inbound-worker}}
+  - id: inbound-restart
+    component_id: inbound-worker
+    title: Restart worker-inbound
+    description: Restarts the worker on the same release.
+    target_kinds: [worker]
+    params_schema: {}
+    safety_tag: reversible
+    reversible: true
+    effect: {type: worker.restart, params: {component_id: inbound-worker}}
+  - id: heartbeat-pause
+    component_id: heartbeat
+    title: Pause the follow-up job
+    description: Stops queuing new follow-ups until resumed.
+    target_kinds: [worker]
+    params_schema: {}
+    safety_tag: reversible
+    reversible: true
+    effect: {type: cron.pause, params: {component_id: heartbeat, job: follow-ups}}
+  - id: inbound-purge
+    component_id: inbound
+    title: Clear the inbound queue
+    description: Deletes every inbound event, processed or not.
+    target_kinds: [queue]
+    params_schema: {}
+    safety_tag: destructive
+    reversible: false
+    effect: {type: store.purge, params: {component_id: inbound}}
+  - id: send-apology
+    component_id: outbox
+    title: Send Sami an apology now
+    description: Sends one message by hand to the Kodama thread.
+    target_kinds: [outbox]
+    params_schema: {}
+    safety_tag: needs_review
+    reversible: false
+    effect: {type: send.manual, params: {component_id: outbox, count: 1, by: on-call}}

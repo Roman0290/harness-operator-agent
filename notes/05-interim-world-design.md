@@ -151,3 +151,22 @@ the fix. That is how the interim feeds the final repository grade.
 2. Map each component above to a palette component; check that each scenario's fault sits on a component
    with fix actions and fix checks.
 3. Write `world.yaml` and the scenario files, check, then upload and run Admission.
+
+## Built (22 Dec)
+
+`interim/world.yaml`: world v2 `software/harness-operator-w3` 1.0.0, 29 built-in units, every one with a
+`card.owner`. Every unit's props were checked against the engine catalog's schemas. Upload
+`interim/harness-operator-w3.zip`.
+
+Each scenario's fault sits on a gradable unit and has a catalog fix check:
+
+| scenario | fault on | mechanism | fix check | correct moves |
+|---|---|---|---|---|
+| S1 the-price-that-came-back | context-builder | stale-enrichment-cache | data_fresh (product-registry) | roll back, run refresh |
+| S2 two-pilots-for-one-yes | pilot-worker | non-idempotent-consumer | deliveries_unique (factory-api) | roll back |
+| S3 the-reply-that-gave-an-order | approval-gate | gate-bypassed-by-mislabelled-source | gate_holds | roll back executor |
+| S4 the-opt-out-that-was-summarized-away | inbound-worker | reply-webhook-dropped | no_sends_after_reply (mail-api) | roll back, replay |
+
+The sealed halves (`sealed.yaml`, `rubric.yaml`) are git-ignored, so the answers never reach the public
+repo. The Week 1 offline `check.py` passes each scenario (0 errors) against a v1 copy of the world. The
+engine's admission is the real test.
