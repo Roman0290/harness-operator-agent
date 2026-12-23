@@ -9,3 +9,5 @@ data/
 interim/*.zip
 interim/scenarios/*/sealed.yaml
 interim/scenarios/*/rubric.yaml
+interim/v1-submitted/scenarios/*/sealed.yaml
+interim/v1-submitted/scenarios/*/rubric.yaml
