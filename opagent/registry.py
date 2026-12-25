@@ -14,6 +14,7 @@ import os
 import subprocess
 import sys
 from dataclasses import dataclass, field
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -105,7 +106,7 @@ def _schemas(registry_dir: Path) -> dict[str, dict]:
     return {kind: json.loads((registry_dir / "schemas" / name).read_text()) for kind, name in SCHEMA_FOR.items()}
 
 
-class _Loader(yaml.SafeLoader):
+class _Loader(getattr(yaml, "CSafeLoader", yaml.SafeLoader)):
     """Safe YAML, with dates kept as text: the schemas check them as ISO date strings."""
 
 
@@ -115,8 +116,14 @@ _Loader.yaml_implicit_resolvers = {
 }
 
 
+@lru_cache(maxsize=256)
+def _parsed(text: str) -> Any:
+    return yaml.load(text, Loader=_Loader)
+
+
 def read_yaml(path: Path) -> Any:
-    return yaml.load(path.read_text(), Loader=_Loader)
+    """The file is read every time; only parsing the same text again is saved. So a changed price is never missed."""
+    return copy.deepcopy(_parsed(path.read_text()))
 
 
 def _read_entries(registry_dir: Path, kind: str) -> list[tuple[Path, Any]]:
@@ -173,7 +180,7 @@ def _cross_checks(reg: Registry) -> list[str]:
         ch = p["delivery_channel"]
         if ch["type"] == "factory_v1" and not FACTORY_V1_TOOLS <= set(ch.get("tools", [])):
             problems.append(f"{where}: a factory_v1 channel needs tools {sorted(FACTORY_V1_TOOLS)}")
-        if p["pilot"] and p["pilot"]["units"] * p["price"]["amount_usd"] < p["pilot"]["amount_usd"]:
+        if p["pilot"] and "units" in p["pilot"] and p["pilot"]["units"] * p["price"]["amount_usd"] < p["pilot"]["amount_usd"]:
             problems.append(f"{where}: the pilot costs more than its units at the normal price")
 
     for oid, o in reg.owners.items():

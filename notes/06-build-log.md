@@ -13,3 +13,70 @@ Kept for `FAILURES.md` and the interview. Each entry: what failed, why, what cha
 
 What B1 shows for the design: wrapping must belong to the **data**, not to one context source. Any later
 agent that reads memory sees the prospect's words too.
+
+## 2026-12-24: hand-offs, model adapter and the market week
+
+| # | found by | what failed | root cause | fix | regression test |
+|---|---|---|---|---|---|
+| B5 | `test_a_qualified_prospect_starts_outreach` | A qualified prospect never reached outreach (`KeyError: 'id'`) | The queued event had no `id` or `kind` in its payload | The event carries both | same test |
+| B6 | `test_two_research_tasks_in_one_run_are_both_queued` | The second task the lead gave out in one run was dropped | Both tasks had the same key | The key holds the event and company | same test |
+| B7 | `test_while_a_change_cannot_be_read_...` (fake market) | Looking up a finished action crashed (`KeyError: 'result_json'`), on the path that prevents repeats | `outbox_get` removed the field before reading it; no earlier test repeated a finished action through that path | Read once, then use | `test_a_second_send_for_the_same_reply_returns_the_first_result` |
+| B8 | `test_a_long_outage_loses_and_repeats_nothing` | A calendar outage stopped the answer to a question about price | One failed context source stopped the whole run | The context says the calendar cannot be read; booking is still refused | `test_a_calendar_outage_does_not_stop_an_answer` |
+| B9 | contract check, live | `describe` missed its 5 s limit twice after a quiet spell | The answering connection had closed; a new one took up to 3.7 s | A ping every 4 s keeps it open | live health check after 40 s idle |
+
+Contract facts learned from Sim Hours' own check (it publishes no field list): `start_session` sends `run_id`,
+`client_name`, `brief`, `goal {text, measure}`, `world {mcp_url, expires_at, ...}`, `virtual_now`; `deliver` sends
+`event_id`, `kind`, `payload`, `virtual_now`; `stop` sends `stop_id`, `reason`, `virtual_now`; `status` accepts the
+states `idle`, `working` and `stopped`. The market's own tool names are not known until the practice market opens.
+
+## 2026-12-24: rehearsals with the real model
+
+`python -m opagent.rehearsal` plays a made-up business and market in this process, with real model calls, one failed
+service call in seven, repeated events and a price change part-way.
+
+| # | what failed | root cause | fix | regression test |
+|---|---|---|---|---|
+| B10 | No prospect was contacted in 7 minutes; $0.88 spent | Every answer started a new liaison run, which asked another question | All answers to one run come back together; two rounds at most | `test_an_agent_with_endless_questions_cannot_hold_up_selling` |
+| B11 | Four events were lost, one of them the owner's price change | An event that arrived between the session's reading and the engine's pass was marked done unread | The engine leaves unread events alone; an owner's change counts from its arrival | `test_an_unread_event_is_never_finished_by_the_engine`, `test_a_price_change_that_arrives_mid_run_stops_that_runs_message` |
+| B12 | A customer was told the pilot lasts "1 week"; the brief said 30 days | Our own default for an unknown length | Terms are the brief's exact words or are left out | `test_pilot_terms_*` |
+| B13 | A prospect got no answer after a draft broke the price rule | A refused draft was only traced | It is written again with the reason, twice at most, then the owner is told | `test_a_blocked_reply_is_written_again_...`, `test_rewriting_stops_and_the_owner_is_told` |
+| B14 | A pilot was handed to the owner though the market takes orders | The model guessed the delivery channel from the brief | The market's tool list decides | `test_a_market_with_a_delivery_service_...` |
+| B15 | Found by reading, then reproduced: a message approved just before a price change went out after it, and a crash after an approval lost the message | The decision was carried out at once, or never | Changes are applied first; an approved action stays open until done or refused | `test_an_approval_and_a_price_change_that_arrive_together_...`, `test_an_approved_message_is_sent_even_if_the_process_died_first` |
+| B16 | A customer saw `[Offer: Ledgerline v2]` in a mail | The agent made up its own tag; only `[C4]`-style tags were removed | Every source tag is removed; any other bracket blocks the message | `test_source_tags_never_reach_a_reader_...` |
+| B17 | An old price went out just after the owner's change (once for certain in the 8 rehearsals that reached the change; an earlier one was not traced far enough to rule out) | The mail failed once before the change and its automatic retry did not check again; an opt-out or a stop between tries had the same gap | Every attempt checks first, and an unfinished action is put to the policy again before it is resumed | `test_a_retry_checks_again_before_it_sends` (price, opt-out, stop) |
+
+What B17 costs: when a service fails without saying whether it acted, and the action is forbidden meanwhile, we withdraw
+it and write again. If the first try had in fact gone out, that person gets a second, different message. We chose that
+over sending an old price.
+
+A first test for B11 passed without the fix, so it proved nothing and was replaced.
+
+## 2026-12-24: the four-week sales run
+
+`python -m market.week` plays 32 made-up teams over four weeks. `--dry` uses fixed rules in place of a model (free; it
+tests the machinery only and is never reported as a result).
+
+| # | found by | what failed | root cause | fix | regression test |
+|---|---|---|---|---|---|
+| B18 | reading the policy before writing templates | Any text sent under an approved template's id skipped the owner | Only the id was checked, not the words | The text must be the template with its blanks filled; otherwise it waits | `test_free_text_under_an_approved_template_id_waits_for_the_owner` |
+| B19 | reading | `pause_campaign` changed nothing | Nobody read the flag | The policy refuses outreach while paused; answers still go out | `test_a_paused_campaign_sends_no_outreach_but_still_answers` |
+| B20 | first small week, real model | Two customers' replies were never answered after the model account ran out of credit | A 402 was treated as a final refusal | An account problem keeps the work waiting | `test_a_reply_waits_when_the_model_account_is_out_of_credit` |
+| B21 | same week | 5 of 6 teams were recorded but never scored, so outreach did not start by itself | Two tool calls were expected from a small model | The score is a required field of the first call | `test_research_scores_in_the_same_step_and_...` |
+| B22 | same week | A customer asked what "[C5]" means | Tags were removed only in the Sim Hours adapter, not in the local mail path | Removed where the mail is made, for every adapter | `test_a_reply_waits_when_...` (checks the text), scorer |
+| B23 | same week | First messages guessed what a company does | Research did not pass on the public facts | The facts are stored on the prospect | `test_research_scores_in_the_same_step_and_...` |
+| B24 | dry run | A step crashed under parallel work; two bookings could take one slot | The sandbox read its database without its lock | Every read and write uses it | `test_two_agents_booking_one_slot_at_once_make_one_call` |
+
+## 2026-12-25: the first practice market
+
+Practice run 1 was used to learn the market, not to sell: the model key had no credit, so no agent acted. I called the
+market's tools by hand to see their formats, then ended the run early. **Its score (75) comes from those manual calls and
+says nothing about the agents.** The market's real tool list is now the fixture of `tests/test_channel_market.py`.
+
+| # | what would have failed | root cause | fix | regression test |
+|---|---|---|---|---|
+| B25 | No mail and no order could be sent | We matched tools by name; here mail is a message on a channel and an order belongs to a lead, in cents | `opagent/channel_market.py` speaks this market's own terms | `test_first_messages_go_to_one_person_...`, `test_a_yes_becomes_one_order_in_cents_...` |
+| B26 | The agents would not have known the offer, the evidence or the rules | The start brief is one line; the rest is in policy pages that need a page id | The pages are read at the start and again after an owner's change | `test_the_policy_pages_are_read_...`, `test_the_owners_change_reaches_...` |
+| B27 | Every first message and every order would have been refused | Our own owner approves each one; this owner "only decides exceptions" | The approval tier follows the brief; an order still waits when a rule asks for it | `test_a_rule_that_asks_for_approval_...` |
+| B28 | Approval decisions and delivery updates were answered with an error | They come as webhooks through the relay, not as `deliver` | Webhooks take the same event path, once per webhook id | `test_a_yes_becomes_one_order_...` |
+| B29 | "Please opt me out permanently" was not caught by the code check | The phrase was not in the list | More phrases; the opt-out is also written to the CRM for that person | `test_more_ways_to_ask_...`, `test_an_opt_out_is_recorded_...` |
+| B30 | A product with no proven claim stopped the whole setup | The schema required one | It loads, and no claim about it can be sent | `test_the_policy_pages_are_read_...` |

@@ -1,0 +1,4 @@
+# Matches from our services to the Sim Hours market's tools, where the automatic match is wrong or incomplete.
+# Filled in after the practice market shows its tool list (data/simhours/<run>/tools.json). Example:
+#   mail_send: {tool: mail_send, fields: {thread_ref: thread_id}}
+{}   # not used by the market week itself: opagent/channel_market.py calls its tools by name

@@ -220,7 +220,7 @@ def test_kill_switch_stops_everything_until_resumed(world):
 
 def test_follow_up_cadence(world):
     rt, script, clock = world["rt"], world["script"], world["clock"]
-    rt.approved_templates = lambda: {"first": "Hi {name}..."}
+    rt.approved_templates = lambda: {"first": "Hi {name}, we ship changes."}
     body = "Hi Amara, we ship changes [C5]."
     script.add("outreach", Action("send_message_template", {"template_id": "first", "body": body}))
     rt.run("outreach", {"id": "q-amara", "kind": "prospect_qualified", "prospect_id": "amara"})

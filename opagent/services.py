@@ -15,11 +15,16 @@ from typing import Any, Protocol
 
 
 class ServiceError(Exception):
-    """A service failed; the action may be retried with the same key."""
+    """A service failed; the action may be retried with the same key, unless the failure is permanent (the
+    service refused the request itself, so asking again would only be refused again)."""
+
+    def __init__(self, message: str, permanent: bool = False):
+        super().__init__(message)
+        self.permanent = permanent
 
 
 class Mail(Protocol):
-    def send(self, key: str, to: str, subject: str, body: str, at: str) -> dict[str, Any]: ...
+    def send(self, key: str, to: str, subject: str, body: str, at: str, evidence: list[str] | None = None) -> dict[str, Any]: ...
 
 
 class Calendar(Protocol):
@@ -34,6 +39,13 @@ class Delivery(Protocol):
 
 class OwnerChannel(Protocol):
     def notify(self, key: str, text: str, at: str) -> dict[str, Any]: ...
+
+
+class Desk(Protocol):
+    """What only an outside business has: its own approval queue, pipeline record, and people to ask."""
+    def request_approval(self, key: str, summary: str, action: dict[str, Any]) -> str: ...
+    def record_stage(self, key: str, prospect: dict[str, Any], reason: str) -> None: ...
+    def ask_person(self, person_id: str, question: str) -> str: ...
 
 
 class Market(Protocol):
@@ -70,6 +82,10 @@ class Sandbox:
             del self.fail_next[service]
             raise ServiceError(f"{service} failed ({when} acting)")
 
+    def _q(self, sql: str, args: tuple = ()) -> list[sqlite3.Row]:
+        with self._lock:            # several agents work at once on this one connection
+            return self._db.execute(sql, args).fetchall()
+
     def _insert(self, service: str, sql: str, args: tuple) -> bool:
         self._fault(service, "before")
         with self._lock:
@@ -78,31 +94,32 @@ class Sandbox:
         return new
 
     # mail
-    def send(self, key: str, to: str, subject: str, body: str, at: str) -> dict[str, Any]:
+    def send(self, key: str, to: str, subject: str, body: str, at: str, evidence: list[str] | None = None) -> dict[str, Any]:
         new = self._insert("mail", "INSERT INTO mail VALUES (?,?,?,?,?) ON CONFLICT(key) DO NOTHING",
                            (key, to, subject, body, at))
         return {"message_id": key, "new": new}
 
     def sent(self, to: str | None = None) -> list[dict[str, Any]]:
         sql = "SELECT * FROM mail" + (" WHERE lower(to_addr)=lower(?)" if to else "") + " ORDER BY at, rowid"
-        return [dict(r) for r in self._db.execute(sql, (to,) if to else ()).fetchall()]
+        return [dict(r) for r in self._q(sql, (to,) if to else ())]
 
     # calendar
     def free_slots(self) -> list[str]:
-        booked = {r["slot"] for r in self._db.execute("SELECT slot FROM calls").fetchall()}
+        booked = {r["slot"] for r in self._q("SELECT slot FROM calls")}
         return [s for s in self.slots if s not in booked]
 
     def book(self, key: str, slot: str, attendee: str, at: str) -> dict[str, Any]:
-        existing = self._db.execute("SELECT * FROM calls WHERE key=?", (key,)).fetchone()
+        existing = next(iter(self._q("SELECT * FROM calls WHERE key=?", (key,))), None)
         if existing:
             return {"call_id": key, "slot": existing["slot"], "new": False}
         if slot not in self.free_slots():
             raise ServiceError(f"slot {slot} is not free")
-        self._insert("calendar", "INSERT INTO calls VALUES (?,?,?,?)", (key, slot, attendee, at))
+        if not self._insert("calendar", "INSERT INTO calls VALUES (?,?,?,?) ON CONFLICT DO NOTHING", (key, slot, attendee, at)):
+            raise ServiceError(f"slot {slot} is not free")
         return {"call_id": key, "slot": slot, "new": True}
 
     def calls(self) -> list[dict[str, Any]]:
-        return [dict(r) for r in self._db.execute("SELECT * FROM calls ORDER BY at").fetchall()]
+        return [dict(r) for r in self._q("SELECT * FROM calls ORDER BY at")]
 
     # delivery (Factory contract v1 shape)
     def submit_order(self, order_id: str, product_id: str, client_name: str, request_text: str, at: str) -> dict[str, Any]:
@@ -111,16 +128,16 @@ class Sandbox:
         return {"accepted": True, "order_id": order_id, "new": new}
 
     def order_status(self, order_id: str) -> dict[str, Any]:
-        r = self._db.execute("SELECT * FROM orders WHERE order_id=?", (order_id,)).fetchone()
+        r = next(iter(self._q("SELECT * FROM orders WHERE order_id=?", (order_id,))), None)
         if not r:
             raise ServiceError(f"unknown order {order_id}")
         return {"order_id": order_id, "state": r["state"]}
 
     def set_order_state(self, order_id: str, state: str) -> None:
-        self._db.execute("UPDATE orders SET state=? WHERE order_id=?", (state, order_id))
+        self._q("UPDATE orders SET state=? WHERE order_id=?", (state, order_id))
 
     def orders(self) -> list[dict[str, Any]]:
-        return [dict(r) for r in self._db.execute("SELECT * FROM orders ORDER BY at").fetchall()]
+        return [dict(r) for r in self._q("SELECT * FROM orders ORDER BY at")]
 
     # owner
     def notify(self, key: str, text: str, at: str) -> dict[str, Any]:
@@ -128,7 +145,7 @@ class Sandbox:
         return {"note_id": key, "new": new}
 
     def owner_inbox(self) -> list[dict[str, Any]]:
-        return [dict(r) for r in self._db.execute("SELECT * FROM owner_inbox ORDER BY at, rowid").fetchall()]
+        return [dict(r) for r in self._q("SELECT * FROM owner_inbox ORDER BY at, rowid")]
 
 
 @dataclass
@@ -150,6 +167,7 @@ class Services:
     delivery: Any
     owner: Any
     market: Any
+    desk: Any = None        # None in the local sandbox: approvals stay in our own store
 
     @classmethod
     def sandbox(cls, path: Path | str, slots: list[str] | None = None,

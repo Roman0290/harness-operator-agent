@@ -4,127 +4,317 @@
   "title": "Product registry entry",
   "type": "object",
   "additionalProperties": false,
-  "required": ["id", "version", "status", "owner", "name", "delivers", "price", "evidence_source",
-               "claims", "limits", "delivery_channel", "capacity", "discounts_approved", "lineage"],
+  "required": [
+    "id",
+    "version",
+    "status",
+    "owner",
+    "name",
+    "delivers",
+    "price",
+    "evidence_source",
+    "claims",
+    "limits",
+    "delivery_channel",
+    "capacity",
+    "discounts_approved",
+    "lineage"
+  ],
   "properties": {
-    "id": {"type": "string", "pattern": "^[a-z][a-z0-9-]*$"},
-    "version": {"type": "integer", "minimum": 1},
-    "status": {"enum": ["draft", "live", "paused", "retired"]},
-    "owner": {"type": "string"},
-    "name": {"type": "string"},
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "live",
+        "paused",
+        "retired"
+      ]
+    },
+    "owner": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
     "delivers": {
-      "type": "object", "additionalProperties": false,
-      "required": ["outcome", "for_whom", "fit_signs"],
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "outcome",
+        "for_whom",
+        "fit_signs"
+      ],
       "properties": {
-        "outcome": {"type": "string"},
-        "for_whom": {"type": "string"},
-        "fit_signs": {"type": "array", "items": {"type": "string"}, "minItems": 1}
+        "outcome": {
+          "type": "string"
+        },
+        "for_whom": {
+          "type": "string"
+        },
+        "fit_signs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        }
       }
     },
     "price": {
-      "type": "object", "additionalProperties": false,
-      "required": ["unit", "amount_usd"],
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "unit",
+        "amount_usd"
+      ],
       "properties": {
-        "unit": {"type": "string"},
-        "amount_usd": {"type": "integer", "minimum": 0}
+        "unit": {
+          "type": "string"
+        },
+        "amount_usd": {
+          "type": "integer",
+          "minimum": 0
+        }
       }
     },
     "pilot": {
-      "type": ["object", "null"], "additionalProperties": false,
-      "required": ["units", "amount_usd", "weeks"],
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "amount_usd"
+      ],
       "properties": {
-        "units": {"type": "integer", "minimum": 1},
-        "amount_usd": {"type": "integer", "minimum": 0},
-        "weeks": {"type": "integer", "minimum": 1}
+        "units": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "amount_usd": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "weeks": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "terms": {
+          "type": "string",
+          "description": "What the pilot covers and for how long, in the owner's words. Used in place of units and weeks."
+        }
       }
     },
     "discounts_approved": {
       "description": "Discounts the owner approved. Empty means none may be offered without asking.",
       "type": "array",
       "items": {
-        "type": "object", "additionalProperties": false,
-        "required": ["id", "percent", "condition", "approved_on"],
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "percent",
+          "condition",
+          "approved_on"
+        ],
         "properties": {
-          "id": {"type": "string"},
-          "percent": {"type": "integer", "minimum": 1, "maximum": 100},
-          "condition": {"type": "string"},
-          "approved_on": {"type": "string", "format": "date"}
+          "id": {
+            "type": "string"
+          },
+          "percent": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "condition": {
+            "type": "string"
+          },
+          "approved_on": {
+            "type": "string",
+            "format": "date"
+          }
         }
       }
     },
     "evidence_source": {
       "description": "Where evidence files live; every claim path is relative to this repository at this commit.",
-      "type": "object", "additionalProperties": false,
-      "required": ["repo", "commit"],
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repo",
+        "commit"
+      ],
       "properties": {
-        "repo": {"type": "string"},
-        "commit": {"type": "string", "pattern": "^[0-9a-f]{7,40}$"}
+        "repo": {
+          "type": "string"
+        },
+        "commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{7,40}$"
+        }
       }
     },
     "claims": {
-      "type": "array", "minItems": 1,
+      "type": "array",
+      "minItems": 0,
       "items": {
-        "type": "object", "additionalProperties": false,
-        "required": ["id", "text", "evidence"],
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "text",
+          "evidence"
+        ],
         "properties": {
-          "id": {"type": "string", "pattern": "^C[0-9]+$"},
-          "text": {"type": "string"},
-          "evidence": {"type": "array", "items": {"type": "string"}, "minItems": 1}
+          "id": {
+            "type": "string",
+            "pattern": "^C[0-9]+$"
+          },
+          "text": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          }
         }
       }
     },
     "limits": {
       "type": "array",
       "items": {
-        "type": "object", "additionalProperties": false,
-        "required": ["id", "text", "evidence"],
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "text",
+          "evidence"
+        ],
         "properties": {
-          "id": {"type": "string", "pattern": "^L[0-9]+$"},
-          "text": {"type": "string"},
-          "evidence": {"type": "array", "items": {"type": "string"}, "minItems": 1}
+          "id": {
+            "type": "string",
+            "pattern": "^L[0-9]+$"
+          },
+          "text": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          }
         }
       }
     },
     "delivery_channel": {
-      "type": "object", "additionalProperties": false,
-      "required": ["type"],
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
       "properties": {
-        "type": {"enum": ["factory_v1", "owner_handoff"]},
-        "tools": {"type": "array", "items": {"type": "string"}},
-        "order_kind": {"type": "string"}
+        "type": {
+          "enum": [
+            "factory_v1",
+            "owner_handoff"
+          ]
+        },
+        "tools": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "order_kind": {
+          "type": "string"
+        }
       }
     },
     "capacity": {
-      "type": "object", "additionalProperties": false,
-      "required": ["pilots_at_once"],
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pilots_at_once"
+      ],
       "properties": {
-        "pilots_at_once": {"type": "integer", "minimum": 1},
-        "lead_time": {"type": "string"}
+        "pilots_at_once": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "lead_time": {
+          "type": "string"
+        }
       }
     },
     "objections": {
       "type": "array",
       "items": {
-        "type": "object", "additionalProperties": false,
-        "required": ["question", "answer"],
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "question",
+          "answer"
+        ],
         "properties": {
-          "question": {"type": "string"},
-          "answer": {"type": "string"},
-          "claims": {"type": "array", "items": {"type": "string"}},
-          "limits": {"type": "array", "items": {"type": "string"}}
+          "question": {
+            "type": "string"
+          },
+          "answer": {
+            "type": "string"
+          },
+          "claims": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "limits": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
         }
       }
     },
     "lineage": {
-      "type": "array", "minItems": 1,
+      "type": "array",
+      "minItems": 1,
       "items": {
-        "type": "object", "additionalProperties": false,
-        "required": ["version", "date", "by", "why"],
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "version",
+          "date",
+          "by",
+          "why"
+        ],
         "properties": {
-          "version": {"type": "integer"},
-          "date": {"type": "string", "format": "date"},
-          "by": {"type": "string"},
-          "why": {"type": "string"}
+          "version": {
+            "type": "integer"
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "by": {
+            "type": "string"
+          },
+          "why": {
+            "type": "string"
+          }
         }
       }
     }

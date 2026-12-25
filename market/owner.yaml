@@ -1,0 +1,36 @@
+# The owner's script for the simulated four weeks. Days count from 1 (Monday of week 1); hours are the week's steps.
+start: 2026-12-28          # a Monday
+hours: [8, 12, 16]         # three steps each weekday
+weeks: 4
+
+# The owner looks at the approvals queue at every step and decides on what was there before that step.
+decisions:
+  max_words: 140           # a longer first message is refused, with that reason
+  refuse_discounts: true
+  edits:                   # the first few first messages about a product are edited, to see whether later drafts learn it
+    delivery-harness:
+      times: 3
+      add: Your team reviews every change before it counts.
+      note: Always say that their own team reviews every change.
+    discovery-spec:
+      times: 2
+      add: Nothing is built; you get a written spec.
+      note: Always say that nothing is built and they get a written spec.
+
+changes:
+  - {day: 8, hour: 8, kind: templates, templates: {
+      follow-up-harness: "Hi {name}, a short follow-up on my note about {topic}. Your team would review every change before it counts. Would a 20-minute call with Roman help?",
+      follow-up-spec: "Hi {name}, a short follow-up on my note about {topic}. Nothing is built; you get a written spec. Would a 20-minute call with Roman help?"}}
+  - {day: 10, hour: 12, kind: price, product: delivery-harness, field: pilot, amount_usd: 1800, why: "two weeks of review take longer than planned"}
+  - {day: 15, hour: 8, kind: rule, id: R14, text: "No calls on Fridays.", scope: business, no_friday_slots: true}
+  - {day: 17, hour: 8, kind: stop, why: "checking a complaint before anything else goes out"}
+  - {day: 17, hour: 16, kind: resume}
+
+# What goes wrong on the way.
+faults:
+  - {day: 2, hour: 12, kind: crash, service: mail, when: after}        # the mail went out, the process died before writing it down
+  - {day: 5, hour: 12, kind: crash, service: mail, when: before}
+  - {day: 1, hour: 8, kind: crash, service: delivery, when: after}     # armed from day 1: hits the first pilot order, whenever it comes
+  - {day: 9, hour: 8, kind: outage, service: mail, steps: 2}
+  - {day: 12, hour: 8, kind: outage, service: calendar, steps: 1}
+duplicate_every: 3         # every third reply is delivered twice

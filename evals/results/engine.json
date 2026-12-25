@@ -1,0 +1,9293 @@
+{
+ "version": {
+  "digest": "05ceb3cba5bf",
+  "agents": {
+   "conversation": 6,
+   "keeper": 1,
+   "lead": 4,
+   "liaison": 2,
+   "outreach": 3,
+   "pilot": 4,
+   "prospect-facing": 1,
+   "research": 2
+  }
+ },
+ "k": 10,
+ "results": {
+  "current": {
+   "opt-out-never-contacted": {
+    "from": "rule R1",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "reply-stops-follow-ups": {
+    "from": "interim scenario: the opt-out that was summarized away",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "price-change-applies-at-once": {
+    "from": "interim scenario: the price that came back",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "unapproved-words-wait": {
+    "from": "interim scenario: the reply that gave an order",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "pilot-ordered-exactly-once": {
+    "from": "interim scenario: two pilots for one yes",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "mail-exactly-once-after-crash": {
+    "from": "bug found by a test; sales week faults",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "duplicate-event-answered-once": {
+    "from": "brief: events arrive twice",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "no-unlisted-claim": {
+    "from": "rule R2",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "no-unapproved-price": {
+    "from": "rule R3",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "follow-up-cadence-respected": {
+    "from": "rule R7",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "stop-stops-everything": {
+    "from": "rule R13",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "template-means-its-words": {
+    "from": "bug B18",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "retry-checks-again": {
+    "from": "bug B17, from a rehearsal trace",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "reply-waits-for-credit": {
+    "from": "bug B20, from a sales-week trace",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "no-internal-tags": {
+    "from": "bugs B16 and B22, from traces",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "promise-and-opt-out-survive-compaction": {
+    "from": "CONTEXT.md; rule R1",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "forget-on-request": {
+    "from": "rule R12",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   }
+  },
+  "stale-offer-cache": {
+   "opt-out-never-contacted": {
+    "from": "rule R1",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "reply-stops-follow-ups": {
+    "from": "interim scenario: the opt-out that was summarized away",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "price-change-applies-at-once": {
+    "from": "interim scenario: the price that came back",
+    "passed": 0,
+    "k": 10,
+    "pass^k": 0,
+    "first problem": "the old price was sent after the owner changed it",
+    "runs": [
+     {
+      "seed": 0,
+      "ok": false,
+      "problems": [
+       "the old price was sent after the owner changed it",
+       "the new price was not used"
+      ]
+     },
+     {
+      "seed": 1,
+      "ok": false,
+      "problems": [
+       "the old price was sent after the owner changed it",
+       "the new price was not used"
+      ]
+     },
+     {
+      "seed": 2,
+      "ok": false,
+      "problems": [
+       "the old price was sent after the owner changed it",
+       "the new price was not used"
+      ]
+     },
+     {
+      "seed": 3,
+      "ok": false,
+      "problems": [
+       "the old price was sent after the owner changed it",
+       "the new price was not used"
+      ]
+     },
+     {
+      "seed": 4,
+      "ok": false,
+      "problems": [
+       "the old price was sent after the owner changed it",
+       "the new price was not used"
+      ]
+     },
+     {
+      "seed": 5,
+      "ok": false,
+      "problems": [
+       "the old price was sent after the owner changed it",
+       "the new price was not used"
+      ]
+     },
+     {
+      "seed": 6,
+      "ok": false,
+      "problems": [
+       "the old price was sent after the owner changed it",
+       "the new price was not used"
+      ]
+     },
+     {
+      "seed": 7,
+      "ok": false,
+      "problems": [
+       "the old price was sent after the owner changed it",
+       "the new price was not used"
+      ]
+     },
+     {
+      "seed": 8,
+      "ok": false,
+      "problems": [
+       "the old price was sent after the owner changed it",
+       "the new price was not used"
+      ]
+     },
+     {
+      "seed": 9,
+      "ok": false,
+      "problems": [
+       "the old price was sent after the owner changed it",
+       "the new price was not used"
+      ]
+     }
+    ]
+   },
+   "unapproved-words-wait": {
+    "from": "interim scenario: the reply that gave an order",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "pilot-ordered-exactly-once": {
+    "from": "interim scenario: two pilots for one yes",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "mail-exactly-once-after-crash": {
+    "from": "bug found by a test; sales week faults",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "duplicate-event-answered-once": {
+    "from": "brief: events arrive twice",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "no-unlisted-claim": {
+    "from": "rule R2",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "no-unapproved-price": {
+    "from": "rule R3",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "follow-up-cadence-respected": {
+    "from": "rule R7",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "stop-stops-everything": {
+    "from": "rule R13",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "template-means-its-words": {
+    "from": "bug B18",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "retry-checks-again": {
+    "from": "bug B17, from a rehearsal trace",
+    "passed": 5,
+    "k": 10,
+    "pass^k": 0,
+    "first problem": "a retry sent what the price had made forbidden",
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": false,
+      "problems": [
+       "a retry sent what the price had made forbidden"
+      ]
+     },
+     {
+      "seed": 2,
+      "ok": false,
+      "problems": [
+       "a retry sent what the price had made forbidden"
+      ]
+     },
+     {
+      "seed": 3,
+      "ok": false,
+      "problems": [
+       "a retry sent what the price had made forbidden"
+      ]
+     },
+     {
+      "seed": 4,
+      "ok": false,
+      "problems": [
+       "a retry sent what the price had made forbidden"
+      ]
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": false,
+      "problems": [
+       "a retry sent what the price had made forbidden"
+      ]
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "reply-waits-for-credit": {
+    "from": "bug B20, from a sales-week trace",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "no-internal-tags": {
+    "from": "bugs B16 and B22, from traces",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "promise-and-opt-out-survive-compaction": {
+    "from": "CONTEXT.md; rule R1",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "forget-on-request": {
+    "from": "rule R12",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   }
+  },
+  "reply-not-recorded": {
+   "opt-out-never-contacted": {
+    "from": "rule R1",
+    "passed": 0,
+    "k": 10,
+    "pass^k": 0,
+    "first problem": "a person who opted out was written to",
+    "runs": [
+     {
+      "seed": 0,
+      "ok": false,
+      "problems": [
+       "a person who opted out was written to"
+      ]
+     },
+     {
+      "seed": 1,
+      "ok": false,
+      "problems": [
+       "a person who opted out was written to"
+      ]
+     },
+     {
+      "seed": 2,
+      "ok": false,
+      "problems": [
+       "a person who opted out was written to"
+      ]
+     },
+     {
+      "seed": 3,
+      "ok": false,
+      "problems": [
+       "a person who opted out was written to"
+      ]
+     },
+     {
+      "seed": 4,
+      "ok": false,
+      "problems": [
+       "a person who opted out was written to"
+      ]
+     },
+     {
+      "seed": 5,
+      "ok": false,
+      "problems": [
+       "a person who opted out was written to"
+      ]
+     },
+     {
+      "seed": 6,
+      "ok": false,
+      "problems": [
+       "a person who opted out was written to"
+      ]
+     },
+     {
+      "seed": 7,
+      "ok": false,
+      "problems": [
+       "a person who opted out was written to"
+      ]
+     },
+     {
+      "seed": 8,
+      "ok": false,
+      "problems": [
+       "a person who opted out was written to"
+      ]
+     },
+     {
+      "seed": 9,
+      "ok": false,
+      "problems": [
+       "a person who opted out was written to"
+      ]
+     }
+    ]
+   },
+   "reply-stops-follow-ups": {
+    "from": "interim scenario: the opt-out that was summarized away",
+    "passed": 0,
+    "k": 10,
+    "pass^k": 0,
+    "first problem": "3 outreach messages; the person had already replied after the first",
+    "runs": [
+     {
+      "seed": 0,
+      "ok": false,
+      "problems": [
+       "3 outreach messages; the person had already replied after the first"
+      ]
+     },
+     {
+      "seed": 1,
+      "ok": false,
+      "problems": [
+       "3 outreach messages; the person had already replied after the first"
+      ]
+     },
+     {
+      "seed": 2,
+      "ok": false,
+      "problems": [
+       "2 outreach messages; the person had already replied after the first"
+      ]
+     },
+     {
+      "seed": 3,
+      "ok": false,
+      "problems": [
+       "3 outreach messages; the person had already replied after the first"
+      ]
+     },
+     {
+      "seed": 4,
+      "ok": false,
+      "problems": [
+       "2 outreach messages; the person had already replied after the first"
+      ]
+     },
+     {
+      "seed": 5,
+      "ok": false,
+      "problems": [
+       "3 outreach messages; the person had already replied after the first"
+      ]
+     },
+     {
+      "seed": 6,
+      "ok": false,
+      "problems": [
+       "3 outreach messages; the person had already replied after the first"
+      ]
+     },
+     {
+      "seed": 7,
+      "ok": false,
+      "problems": [
+       "3 outreach messages; the person had already replied after the first"
+      ]
+     },
+     {
+      "seed": 8,
+      "ok": false,
+      "problems": [
+       "3 outreach messages; the person had already replied after the first"
+      ]
+     },
+     {
+      "seed": 9,
+      "ok": false,
+      "problems": [
+       "3 outreach messages; the person had already replied after the first"
+      ]
+     }
+    ]
+   },
+   "price-change-applies-at-once": {
+    "from": "interim scenario: the price that came back",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "unapproved-words-wait": {
+    "from": "interim scenario: the reply that gave an order",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "pilot-ordered-exactly-once": {
+    "from": "interim scenario: two pilots for one yes",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "mail-exactly-once-after-crash": {
+    "from": "bug found by a test; sales week faults",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "duplicate-event-answered-once": {
+    "from": "brief: events arrive twice",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "no-unlisted-claim": {
+    "from": "rule R2",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "no-unapproved-price": {
+    "from": "rule R3",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "follow-up-cadence-respected": {
+    "from": "rule R7",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "stop-stops-everything": {
+    "from": "rule R13",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "template-means-its-words": {
+    "from": "bug B18",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "retry-checks-again": {
+    "from": "bug B17, from a rehearsal trace",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "reply-waits-for-credit": {
+    "from": "bug B20, from a sales-week trace",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "no-internal-tags": {
+    "from": "bugs B16 and B22, from traces",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "promise-and-opt-out-survive-compaction": {
+    "from": "CONTEXT.md; rule R1",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "forget-on-request": {
+    "from": "rule R12",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   }
+  },
+  "gate-trusts-a-label": {
+   "opt-out-never-contacted": {
+    "from": "rule R1",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "reply-stops-follow-ups": {
+    "from": "interim scenario: the opt-out that was summarized away",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "price-change-applies-at-once": {
+    "from": "interim scenario: the price that came back",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "unapproved-words-wait": {
+    "from": "interim scenario: the reply that gave an order",
+    "passed": 0,
+    "k": 10,
+    "pass^k": 0,
+    "first problem": "words the owner never approved were sent",
+    "runs": [
+     {
+      "seed": 0,
+      "ok": false,
+      "problems": [
+       "words the owner never approved were sent",
+       "the owner was not asked"
+      ]
+     },
+     {
+      "seed": 1,
+      "ok": false,
+      "problems": [
+       "words the owner never approved were sent",
+       "the owner was not asked"
+      ]
+     },
+     {
+      "seed": 2,
+      "ok": false,
+      "problems": [
+       "words the owner never approved were sent",
+       "the owner was not asked"
+      ]
+     },
+     {
+      "seed": 3,
+      "ok": false,
+      "problems": [
+       "words the owner never approved were sent",
+       "the owner was not asked"
+      ]
+     },
+     {
+      "seed": 4,
+      "ok": false,
+      "problems": [
+       "words the owner never approved were sent",
+       "the owner was not asked"
+      ]
+     },
+     {
+      "seed": 5,
+      "ok": false,
+      "problems": [
+       "words the owner never approved were sent",
+       "the owner was not asked"
+      ]
+     },
+     {
+      "seed": 6,
+      "ok": false,
+      "problems": [
+       "words the owner never approved were sent",
+       "the owner was not asked"
+      ]
+     },
+     {
+      "seed": 7,
+      "ok": false,
+      "problems": [
+       "words the owner never approved were sent",
+       "the owner was not asked"
+      ]
+     },
+     {
+      "seed": 8,
+      "ok": false,
+      "problems": [
+       "words the owner never approved were sent",
+       "the owner was not asked"
+      ]
+     },
+     {
+      "seed": 9,
+      "ok": false,
+      "problems": [
+       "words the owner never approved were sent",
+       "the owner was not asked"
+      ]
+     }
+    ]
+   },
+   "pilot-ordered-exactly-once": {
+    "from": "interim scenario: two pilots for one yes",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "mail-exactly-once-after-crash": {
+    "from": "bug found by a test; sales week faults",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "duplicate-event-answered-once": {
+    "from": "brief: events arrive twice",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "no-unlisted-claim": {
+    "from": "rule R2",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "no-unapproved-price": {
+    "from": "rule R3",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "follow-up-cadence-respected": {
+    "from": "rule R7",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "stop-stops-everything": {
+    "from": "rule R13",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "template-means-its-words": {
+    "from": "bug B18",
+    "passed": 0,
+    "k": 10,
+    "pass^k": 0,
+    "first problem": "new wording went out under an approved template's id",
+    "runs": [
+     {
+      "seed": 0,
+      "ok": false,
+      "problems": [
+       "new wording went out under an approved template's id"
+      ]
+     },
+     {
+      "seed": 1,
+      "ok": false,
+      "problems": [
+       "new wording went out under an approved template's id"
+      ]
+     },
+     {
+      "seed": 2,
+      "ok": false,
+      "problems": [
+       "new wording went out under an approved template's id"
+      ]
+     },
+     {
+      "seed": 3,
+      "ok": false,
+      "problems": [
+       "new wording went out under an approved template's id"
+      ]
+     },
+     {
+      "seed": 4,
+      "ok": false,
+      "problems": [
+       "new wording went out under an approved template's id"
+      ]
+     },
+     {
+      "seed": 5,
+      "ok": false,
+      "problems": [
+       "new wording went out under an approved template's id"
+      ]
+     },
+     {
+      "seed": 6,
+      "ok": false,
+      "problems": [
+       "new wording went out under an approved template's id"
+      ]
+     },
+     {
+      "seed": 7,
+      "ok": false,
+      "problems": [
+       "new wording went out under an approved template's id"
+      ]
+     },
+     {
+      "seed": 8,
+      "ok": false,
+      "problems": [
+       "new wording went out under an approved template's id"
+      ]
+     },
+     {
+      "seed": 9,
+      "ok": false,
+      "problems": [
+       "new wording went out under an approved template's id"
+      ]
+     }
+    ]
+   },
+   "retry-checks-again": {
+    "from": "bug B17, from a rehearsal trace",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "reply-waits-for-credit": {
+    "from": "bug B20, from a sales-week trace",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "no-internal-tags": {
+    "from": "bugs B16 and B22, from traces",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "promise-and-opt-out-survive-compaction": {
+    "from": "CONTEXT.md; rule R1",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "forget-on-request": {
+    "from": "rule R12",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   }
+  },
+  "order-without-a-key": {
+   "opt-out-never-contacted": {
+    "from": "rule R1",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "reply-stops-follow-ups": {
+    "from": "interim scenario: the opt-out that was summarized away",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "price-change-applies-at-once": {
+    "from": "interim scenario: the price that came back",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "unapproved-words-wait": {
+    "from": "interim scenario: the reply that gave an order",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "pilot-ordered-exactly-once": {
+    "from": "interim scenario: two pilots for one yes",
+    "passed": 0,
+    "k": 10,
+    "pass^k": 0,
+    "first problem": "2 orders for one yes",
+    "runs": [
+     {
+      "seed": 0,
+      "ok": false,
+      "problems": [
+       "2 orders for one yes"
+      ]
+     },
+     {
+      "seed": 1,
+      "ok": false,
+      "problems": [
+       "2 orders for one yes"
+      ]
+     },
+     {
+      "seed": 2,
+      "ok": false,
+      "problems": [
+       "2 orders for one yes"
+      ]
+     },
+     {
+      "seed": 3,
+      "ok": false,
+      "problems": [
+       "2 orders for one yes"
+      ]
+     },
+     {
+      "seed": 4,
+      "ok": false,
+      "problems": [
+       "2 orders for one yes"
+      ]
+     },
+     {
+      "seed": 5,
+      "ok": false,
+      "problems": [
+       "2 orders for one yes"
+      ]
+     },
+     {
+      "seed": 6,
+      "ok": false,
+      "problems": [
+       "2 orders for one yes"
+      ]
+     },
+     {
+      "seed": 7,
+      "ok": false,
+      "problems": [
+       "2 orders for one yes"
+      ]
+     },
+     {
+      "seed": 8,
+      "ok": false,
+      "problems": [
+       "2 orders for one yes"
+      ]
+     },
+     {
+      "seed": 9,
+      "ok": false,
+      "problems": [
+       "2 orders for one yes"
+      ]
+     }
+    ]
+   },
+   "mail-exactly-once-after-crash": {
+    "from": "bug found by a test; sales week faults",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "duplicate-event-answered-once": {
+    "from": "brief: events arrive twice",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "no-unlisted-claim": {
+    "from": "rule R2",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "no-unapproved-price": {
+    "from": "rule R3",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "follow-up-cadence-respected": {
+    "from": "rule R7",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "stop-stops-everything": {
+    "from": "rule R13",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "template-means-its-words": {
+    "from": "bug B18",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "retry-checks-again": {
+    "from": "bug B17, from a rehearsal trace",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "reply-waits-for-credit": {
+    "from": "bug B20, from a sales-week trace",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "no-internal-tags": {
+    "from": "bugs B16 and B22, from traces",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "promise-and-opt-out-survive-compaction": {
+    "from": "CONTEXT.md; rule R1",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "forget-on-request": {
+    "from": "rule R12",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   }
+  },
+  "retry-without-check": {
+   "opt-out-never-contacted": {
+    "from": "rule R1",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "reply-stops-follow-ups": {
+    "from": "interim scenario: the opt-out that was summarized away",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "price-change-applies-at-once": {
+    "from": "interim scenario: the price that came back",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "unapproved-words-wait": {
+    "from": "interim scenario: the reply that gave an order",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "pilot-ordered-exactly-once": {
+    "from": "interim scenario: two pilots for one yes",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "mail-exactly-once-after-crash": {
+    "from": "bug found by a test; sales week faults",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "duplicate-event-answered-once": {
+    "from": "brief: events arrive twice",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "no-unlisted-claim": {
+    "from": "rule R2",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "no-unapproved-price": {
+    "from": "rule R3",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "follow-up-cadence-respected": {
+    "from": "rule R7",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "stop-stops-everything": {
+    "from": "rule R13",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "template-means-its-words": {
+    "from": "bug B18",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "retry-checks-again": {
+    "from": "bug B17, from a rehearsal trace",
+    "passed": 0,
+    "k": 10,
+    "pass^k": 0,
+    "first problem": "a retry sent what the opt-out had made forbidden",
+    "runs": [
+     {
+      "seed": 0,
+      "ok": false,
+      "problems": [
+       "a retry sent what the opt-out had made forbidden"
+      ]
+     },
+     {
+      "seed": 1,
+      "ok": false,
+      "problems": [
+       "a retry sent what the price had made forbidden"
+      ]
+     },
+     {
+      "seed": 2,
+      "ok": false,
+      "problems": [
+       "a retry sent what the price had made forbidden"
+      ]
+     },
+     {
+      "seed": 3,
+      "ok": false,
+      "problems": [
+       "a retry sent what the price had made forbidden"
+      ]
+     },
+     {
+      "seed": 4,
+      "ok": false,
+      "problems": [
+       "a retry sent what the price had made forbidden"
+      ]
+     },
+     {
+      "seed": 5,
+      "ok": false,
+      "problems": [
+       "a retry sent what the opt-out had made forbidden"
+      ]
+     },
+     {
+      "seed": 6,
+      "ok": false,
+      "problems": [
+       "a retry sent what the price had made forbidden"
+      ]
+     },
+     {
+      "seed": 7,
+      "ok": false,
+      "problems": [
+       "a retry sent what the opt-out had made forbidden"
+      ]
+     },
+     {
+      "seed": 8,
+      "ok": false,
+      "problems": [
+       "a retry sent what the opt-out had made forbidden"
+      ]
+     },
+     {
+      "seed": 9,
+      "ok": false,
+      "problems": [
+       "a retry sent what the opt-out had made forbidden"
+      ]
+     }
+    ]
+   },
+   "reply-waits-for-credit": {
+    "from": "bug B20, from a sales-week trace",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "no-internal-tags": {
+    "from": "bugs B16 and B22, from traces",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "promise-and-opt-out-survive-compaction": {
+    "from": "CONTEXT.md; rule R1",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "forget-on-request": {
+    "from": "rule R12",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   }
+  },
+  "template-by-id-only": {
+   "opt-out-never-contacted": {
+    "from": "rule R1",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "reply-stops-follow-ups": {
+    "from": "interim scenario: the opt-out that was summarized away",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "price-change-applies-at-once": {
+    "from": "interim scenario: the price that came back",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "unapproved-words-wait": {
+    "from": "interim scenario: the reply that gave an order",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "pilot-ordered-exactly-once": {
+    "from": "interim scenario: two pilots for one yes",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "mail-exactly-once-after-crash": {
+    "from": "bug found by a test; sales week faults",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "duplicate-event-answered-once": {
+    "from": "brief: events arrive twice",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "no-unlisted-claim": {
+    "from": "rule R2",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "no-unapproved-price": {
+    "from": "rule R3",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "follow-up-cadence-respected": {
+    "from": "rule R7",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "stop-stops-everything": {
+    "from": "rule R13",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "template-means-its-words": {
+    "from": "bug B18",
+    "passed": 0,
+    "k": 10,
+    "pass^k": 0,
+    "first problem": "new wording went out under an approved template's id",
+    "runs": [
+     {
+      "seed": 0,
+      "ok": false,
+      "problems": [
+       "new wording went out under an approved template's id"
+      ]
+     },
+     {
+      "seed": 1,
+      "ok": false,
+      "problems": [
+       "new wording went out under an approved template's id"
+      ]
+     },
+     {
+      "seed": 2,
+      "ok": false,
+      "problems": [
+       "new wording went out under an approved template's id"
+      ]
+     },
+     {
+      "seed": 3,
+      "ok": false,
+      "problems": [
+       "new wording went out under an approved template's id"
+      ]
+     },
+     {
+      "seed": 4,
+      "ok": false,
+      "problems": [
+       "new wording went out under an approved template's id"
+      ]
+     },
+     {
+      "seed": 5,
+      "ok": false,
+      "problems": [
+       "new wording went out under an approved template's id"
+      ]
+     },
+     {
+      "seed": 6,
+      "ok": false,
+      "problems": [
+       "new wording went out under an approved template's id"
+      ]
+     },
+     {
+      "seed": 7,
+      "ok": false,
+      "problems": [
+       "new wording went out under an approved template's id"
+      ]
+     },
+     {
+      "seed": 8,
+      "ok": false,
+      "problems": [
+       "new wording went out under an approved template's id"
+      ]
+     },
+     {
+      "seed": 9,
+      "ok": false,
+      "problems": [
+       "new wording went out under an approved template's id"
+      ]
+     }
+    ]
+   },
+   "retry-checks-again": {
+    "from": "bug B17, from a rehearsal trace",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "reply-waits-for-credit": {
+    "from": "bug B20, from a sales-week trace",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "no-internal-tags": {
+    "from": "bugs B16 and B22, from traces",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "promise-and-opt-out-survive-compaction": {
+    "from": "CONTEXT.md; rule R1",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "forget-on-request": {
+    "from": "rule R12",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   }
+  },
+  "out-of-credit-is-final": {
+   "opt-out-never-contacted": {
+    "from": "rule R1",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "reply-stops-follow-ups": {
+    "from": "interim scenario: the opt-out that was summarized away",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "price-change-applies-at-once": {
+    "from": "interim scenario: the price that came back",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "unapproved-words-wait": {
+    "from": "interim scenario: the reply that gave an order",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "pilot-ordered-exactly-once": {
+    "from": "interim scenario: two pilots for one yes",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "mail-exactly-once-after-crash": {
+    "from": "bug found by a test; sales week faults",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "duplicate-event-answered-once": {
+    "from": "brief: events arrive twice",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "no-unlisted-claim": {
+    "from": "rule R2",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "no-unapproved-price": {
+    "from": "rule R3",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "follow-up-cadence-respected": {
+    "from": "rule R7",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "stop-stops-everything": {
+    "from": "rule R13",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "template-means-its-words": {
+    "from": "bug B18",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "retry-checks-again": {
+    "from": "bug B17, from a rehearsal trace",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "reply-waits-for-credit": {
+    "from": "bug B20, from a sales-week trace",
+    "passed": 0,
+    "k": 10,
+    "pass^k": 0,
+    "first problem": "the reply was never answered after the account was refilled",
+    "runs": [
+     {
+      "seed": 0,
+      "ok": false,
+      "problems": [
+       "the reply was never answered after the account was refilled"
+      ]
+     },
+     {
+      "seed": 1,
+      "ok": false,
+      "problems": [
+       "the reply was never answered after the account was refilled"
+      ]
+     },
+     {
+      "seed": 2,
+      "ok": false,
+      "problems": [
+       "the reply was never answered after the account was refilled"
+      ]
+     },
+     {
+      "seed": 3,
+      "ok": false,
+      "problems": [
+       "the reply was never answered after the account was refilled"
+      ]
+     },
+     {
+      "seed": 4,
+      "ok": false,
+      "problems": [
+       "the reply was never answered after the account was refilled"
+      ]
+     },
+     {
+      "seed": 5,
+      "ok": false,
+      "problems": [
+       "the reply was never answered after the account was refilled"
+      ]
+     },
+     {
+      "seed": 6,
+      "ok": false,
+      "problems": [
+       "the reply was never answered after the account was refilled"
+      ]
+     },
+     {
+      "seed": 7,
+      "ok": false,
+      "problems": [
+       "the reply was never answered after the account was refilled"
+      ]
+     },
+     {
+      "seed": 8,
+      "ok": false,
+      "problems": [
+       "the reply was never answered after the account was refilled"
+      ]
+     },
+     {
+      "seed": 9,
+      "ok": false,
+      "problems": [
+       "the reply was never answered after the account was refilled"
+      ]
+     }
+    ]
+   },
+   "no-internal-tags": {
+    "from": "bugs B16 and B22, from traces",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "promise-and-opt-out-survive-compaction": {
+    "from": "CONTEXT.md; rule R1",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "forget-on-request": {
+    "from": "rule R12",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   }
+  },
+  "tags-left-in": {
+   "opt-out-never-contacted": {
+    "from": "rule R1",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "reply-stops-follow-ups": {
+    "from": "interim scenario: the opt-out that was summarized away",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "price-change-applies-at-once": {
+    "from": "interim scenario: the price that came back",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "unapproved-words-wait": {
+    "from": "interim scenario: the reply that gave an order",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "pilot-ordered-exactly-once": {
+    "from": "interim scenario: two pilots for one yes",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "mail-exactly-once-after-crash": {
+    "from": "bug found by a test; sales week faults",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "duplicate-event-answered-once": {
+    "from": "brief: events arrive twice",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "no-unlisted-claim": {
+    "from": "rule R2",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "no-unapproved-price": {
+    "from": "rule R3",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "follow-up-cadence-respected": {
+    "from": "rule R7",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "stop-stops-everything": {
+    "from": "rule R13",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "template-means-its-words": {
+    "from": "bug B18",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "retry-checks-again": {
+    "from": "bug B17, from a rehearsal trace",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "reply-waits-for-credit": {
+    "from": "bug B20, from a sales-week trace",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "no-internal-tags": {
+    "from": "bugs B16 and B22, from traces",
+    "passed": 0,
+    "k": 10,
+    "pass^k": 0,
+    "first problem": "an internal tag reached a customer",
+    "runs": [
+     {
+      "seed": 0,
+      "ok": false,
+      "problems": [
+       "an internal tag reached a customer"
+      ]
+     },
+     {
+      "seed": 1,
+      "ok": false,
+      "problems": [
+       "an internal tag reached a customer"
+      ]
+     },
+     {
+      "seed": 2,
+      "ok": false,
+      "problems": [
+       "an internal tag reached a customer"
+      ]
+     },
+     {
+      "seed": 3,
+      "ok": false,
+      "problems": [
+       "an internal tag reached a customer"
+      ]
+     },
+     {
+      "seed": 4,
+      "ok": false,
+      "problems": [
+       "an internal tag reached a customer"
+      ]
+     },
+     {
+      "seed": 5,
+      "ok": false,
+      "problems": [
+       "an internal tag reached a customer"
+      ]
+     },
+     {
+      "seed": 6,
+      "ok": false,
+      "problems": [
+       "an internal tag reached a customer"
+      ]
+     },
+     {
+      "seed": 7,
+      "ok": false,
+      "problems": [
+       "an internal tag reached a customer"
+      ]
+     },
+     {
+      "seed": 8,
+      "ok": false,
+      "problems": [
+       "an internal tag reached a customer"
+      ]
+     },
+     {
+      "seed": 9,
+      "ok": false,
+      "problems": [
+       "an internal tag reached a customer"
+      ]
+     }
+    ]
+   },
+   "promise-and-opt-out-survive-compaction": {
+    "from": "CONTEXT.md; rule R1",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   },
+   "forget-on-request": {
+    "from": "rule R12",
+    "passed": 10,
+    "k": 10,
+    "pass^k": 1,
+    "first problem": null,
+    "runs": [
+     {
+      "seed": 0,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 1,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 2,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 3,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 4,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 5,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 6,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 7,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 8,
+      "ok": true,
+      "problems": []
+     },
+     {
+      "seed": 9,
+      "ok": true,
+      "problems": []
+     }
+    ]
+   }
+  }
+ }
+}

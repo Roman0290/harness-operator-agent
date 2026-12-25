@@ -26,7 +26,7 @@ def _edit(path: Path, fn) -> None:
 def test_committed_registries_are_valid():
     reg = R.load()
     assert set(reg.live_products()) == {"delivery-harness", "discovery-spec"}
-    assert reg.runnable_agents() == ["conversation", "lead", "outreach", "pilot", "research"]
+    assert reg.runnable_agents() == ["conversation", "keeper", "lead", "liaison", "outreach", "pilot", "research"]
 
 
 def test_base_agent_cannot_run():
@@ -94,3 +94,11 @@ def test_rendered_documents_are_current():
     reg = R.load()
     for name, fn in TARGETS.items():
         assert (R.ROOT / name).read_text() == fn(reg), f"{name} is stale: run python -m opagent.render"
+
+
+def test_a_changed_file_is_seen_at_the_next_load(tmp_path):
+    shutil.copytree(R.REGISTRY_DIR, tmp_path / "r")
+    path = tmp_path / "r" / "products" / "delivery-harness.yaml"
+    assert R.load(tmp_path / "r").products["delivery-harness"]["pilot"]["amount_usd"] == 1500
+    path.write_text(path.read_text().replace("amount_usd: 1500", "amount_usd: 1800"))
+    assert R.load(tmp_path / "r").products["delivery-harness"]["pilot"]["amount_usd"] == 1800

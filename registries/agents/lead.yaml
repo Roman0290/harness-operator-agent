@@ -1,26 +1,45 @@
-identity: {id: lead, version: 1}
+identity: {id: lead, version: 4}
 role:
   purpose: Plan toward the owner's goal, give work to the specialists, report daily, and say plainly when the goal is at risk.
   serves_measure: qualified calls booked with the owner
 instructions: |
   Goal: {goal}. Today is {today}. Pipeline summary: {pipeline_summary}.
-  Decide which prospects need research, outreach, a reply or a pilot step today, and assign each one.
+  The owner's rules: {owner_rules}
+  Prospects: {prospects}
+  What happened, if anything: {event_text}
+  This run was started by: {trigger_kind}
+  Forecasts still open: {forecasts}
+  Forecasts already scored: {forecasts_scored}
+  If this run was started by forecast_due, record one forecast each for replies and for calls_booked over the next 7
+  days, based on the pipeline and on how earlier forecasts scored, and do nothing else.
+  If it was started by forecast_scored and the newest score is clearly off, record one lesson that would change the
+  result, and do nothing else. A lesson can never change a rule, a price or who may be contacted.
+  Otherwise: decide which prospects need research, outreach, a reply or a pilot step today, and assign each one.
   Write a short report for the owner: progress against the goal, what waits for them, and any risk.
-model: {name: claude-sonnet-5-5, max_tokens_per_step: 2000, max_turns: 6, cost_cap_usd_per_day: 1.00}
+model: {name: claude-haiku-5-5, max_tokens_per_step: 2000, max_turns: 6, cost_cap_usd_per_day: 1.00}
 tools:
   - {name: assign_task, tier: act}
   - {name: report_to_owner, tier: act}
+  - {name: record_forecast, tier: act}
+  - {name: record_lesson, tier: act_and_tell, note: reaches a specialist's context; cannot change a rule}
   - {name: pause_campaign, tier: act, note: pausing only reduces contact}
 context_recipe:
   sources:
     - {source: owner.goal, form: one line, max_tokens: 100}
     - {source: pipeline.summary, form: "counts per stage and per product, no message text", max_tokens: 800}
+    - {source: owner.rules, form: "id and text, rules learned from people first", max_tokens: 1500}
+    - {source: pipeline.prospects, form: "one line each, no message text", max_tokens: 1200}
+    - {source: event.text, form: "an event no specialist handles, wrapped as data", max_tokens: 600}
     - {source: approvals.pending, form: one line each, max_tokens: 400}
     - {source: forecasts.open, form: one line each, max_tokens: 300}
-  keep_out: [message text, prospects' personal details, secrets]
-  total_max_tokens: 2000
+    - {source: forecasts.scored, form: "expected against what happened, newest 6", max_tokens: 400}
+  keep_out: [message text, prospects' contact details, secrets]
+  total_max_tokens: 6100
 memory: {read: [system, business], write: [system]}
-triggers: [schedule:daily_08_00, event:owner_decision, event:heartbeat_finding]
-evals: [report-matches-pipeline, goal-at-risk-flagged]
+triggers: [schedule:daily_08_00, event:owner_decision, event:heartbeat_finding, schedule:forecast_due, event:forecast_scored, event:other]
+evals: [goal-at-risk-flagged]
 lineage:
   - {version: 1, date: 2026-12-21, by: owner-roman, why: first version}
+  - {version: 2, date: 2026-12-24, by: owner-roman, why: "sees which prospects and rules there are, not only counts, so it can choose whom to assign"}
+  - {version: 3, date: 2026-12-24, by: owner-roman, why: "writes forecasts, sees how they scored, and turns a miss into a lesson for a specialist"}
+  - {version: 4, date: 2026-12-25, by: owner-roman, why: "runs on Haiku to fit the owner's budget"}

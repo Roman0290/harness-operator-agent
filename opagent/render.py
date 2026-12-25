@@ -84,7 +84,28 @@ def render_rules(reg: Registry) -> str:
     return "".join(out)
 
 
-TARGETS = {"OFFER.md": render_offer, "RULES.md": render_rules}
+def between(path: Path, name: str, body: str) -> str:
+    """`path`'s text with the part between its `name` markers replaced, so a table can live inside a written page."""
+    start, end = f"<!-- {name}: generated -->\n", f"<!-- /{name} -->"
+    before, rest = path.read_text().split(start)
+    return before + start + body + end + rest.split(end, 1)[1]
+
+
+def render_context(reg: Registry) -> str:
+    out = []
+    for aid in reg.runnable_agents():
+        a = reg.agent(aid)
+        r = a["context_recipe"]
+        out.append(f"### {aid} (v{a['identity']['version']}, {a['model']['name']})\n\n{a['role']['purpose']}\n\n"
+                   f"Started by: {', '.join(t.split(':', 1)[1] for t in a['triggers'])}. Whole context: at most {r['total_max_tokens']:,} tokens.\n\n"
+                   "| source | form | at most (tokens) |\n|---|---|---|\n")
+        out += [f"| `{s['source']}` | {s['form']} | {s['max_tokens']:,} |\n" for s in r["sources"]]
+        out.append(f"\n- **Acts through:** {', '.join('`' + t['name'] + '` (' + t['tier'].replace('_', ' ') + ')' for t in a['tools'])}\n"
+                   f"- **Writes back to:** {', '.join(a['memory']['write'])} memory\n- **Kept out:** {', '.join(r['keep_out'])}\n\n")
+    return between(ROOT / "CONTEXT.md", "agents", "".join(out))
+
+
+TARGETS = {"OFFER.md": render_offer, "RULES.md": render_rules, "CONTEXT.md": render_context}
 
 
 def main(argv: list[str]) -> int:

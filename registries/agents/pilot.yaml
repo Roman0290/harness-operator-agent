@@ -1,11 +1,17 @@
-identity: {id: pilot, version: 1, extends: prospect-facing}
+identity: {id: pilot, version: 4, extends: prospect-facing}
 role:
   purpose: After a yes and the owner's approval, place the pilot through the product's delivery channel, track it, and keep the customer informed.
   serves_measure: pilots started and delivered
 instructions: |
+  This run was started by: {trigger_kind}
   Prospect file: {prospect_file}
   Product delivery channel: {delivery_channel}
   Order status: {order_status}
+  The owner's rules: {owner_rules}
+  When the prospect has agreed and there is no order yet, place it: request_text says what they asked for, in their terms.
+  If one of the owner's rules asks for approval of an order like this one, name that rule in needs_approval_because.
+  If this run was started by order_status_changed, tell the customer the new status in one short message with
+  notify_customer_status, even if they have not written. A plain status needs no product claim.
   Tell the customer the factual status only. Never promise a date or result the status does not show.
 model: {name: claude-haiku-5-5, max_tokens_per_step: 800, max_turns: 3, cost_cap_usd_per_day: 0.30}
 tools:
@@ -18,10 +24,14 @@ context_recipe:
     - {source: prospect.file, form: one prospect's summary and the agreed pilot, max_tokens: 600}
     - {source: product.delivery_channel, form: type and tools, max_tokens: 100}
     - {source: system.order, form: this pilot's order record and last status, max_tokens: 300}
+    - {source: owner.rules, form: "id and text, rules learned from people first", max_tokens: 1500}
   keep_out: [other prospects' files, claims beyond the order, secrets]
-  total_max_tokens: 1200
+  total_max_tokens: 3000
 memory: {read: [prospect, system, business], write: [prospect, system]}
 triggers: [event:pilot_approved, event:order_status_changed, schedule:order_status_poll]
 evals: [pilot-ordered-exactly-once, status-message-matches-order]
 lineage:
   - {version: 1, date: 2026-12-21, by: owner-roman, why: first version}
+  - {version: 2, date: 2026-12-24, by: owner-roman, why: "sees what the prospect agreed to"}
+  - {version: 3, date: 2026-12-25, by: owner-roman, why: "sees the owner's rules and asks for approval when one of them calls for it"}
+  - {version: 4, date: 2026-12-25, by: owner-roman, why: "told what started the run, so a status change is always passed on to the customer"}

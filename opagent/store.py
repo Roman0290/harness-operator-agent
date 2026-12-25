@@ -109,6 +109,14 @@ CREATE TABLE IF NOT EXISTS cost (
 """
 
 
+def _blank(v: Any) -> Any:
+    """The same record with every free text erased; ids and kinds stay, so nothing is done twice."""
+    if isinstance(v, dict):
+        return {k: "[forgotten]" if k in ("text", "body", "subject", "request_text", "reason", "promises") else _blank(x)
+                for k, x in v.items()}
+    return v
+
+
 class Store:
     def __init__(self, path: Path | str):
         path = Path(path)
@@ -180,6 +188,25 @@ class Store:
         return self._x("UPDATE memory SET value_json=NULL, forgotten_at=? WHERE scope=? AND subject=? "
                        "AND forgotten_at IS NULL", (at, scope, subject))
 
+    def replace_entries(self, entry_ids: list[str], by: str) -> int:
+        """Mark entries as replaced by a newer one (a summary that now stands for them). They stay in the history."""
+        with self.transaction():
+            return sum(self._x("UPDATE memory SET replaced_by=? WHERE entry_id=? AND replaced_by IS NULL", (by, e))
+                       for e in entry_ids)
+
+    def forget_person(self, prospect_id: str, at: str) -> int:
+        """Erase what a person told us and what we wrote to them, wherever this file holds it. The prospect row
+        stays with its address and opt-out, because without them we could write to the person again (RULES R12)."""
+        with self.transaction():
+            n = self.forget("prospect", prospect_id, at)
+            for table, col, key in (("events", "payload_json", "event_id"), ("outbox", "payload_json", "key"),
+                                    ("approvals", "args_json", "approval_id")):
+                for r in self._q(f"SELECT {key} AS k, {col} AS v FROM {table}"):
+                    v = json.loads(r["v"])
+                    if prospect_id in (v.get("prospect_id"), (v.get("args") or {}).get("prospect_id")):
+                        self._x(f"UPDATE {table} SET {col}=? WHERE {key}=?", (json.dumps(_blank(v)), r["k"]))
+        return n
+
     @staticmethod
     def _entry(r: sqlite3.Row) -> dict[str, Any]:
         d = dict(r)
@@ -214,6 +241,9 @@ class Store:
         self._x("UPDATE prospects SET stage=?, updated_at=? WHERE prospect_id=? AND opted_out=0",
                 (stage, at, prospect_id))
 
+    def set_product(self, prospect_id: str, product_id: str, at: str) -> None:
+        self._x("UPDATE prospects SET product_id=?, updated_at=? WHERE prospect_id=?", (product_id, at, prospect_id))
+
     def opt_out(self, prospect_id: str, at: str) -> None:
         self._x("UPDATE prospects SET opted_out=1, opted_out_at=COALESCE(opted_out_at, ?), stage='opted_out', "
                 "updated_at=? WHERE prospect_id=?", (at, at, prospect_id))
@@ -240,7 +270,8 @@ class Store:
             return None
         d = dict(rows[0])
         d["payload"] = json.loads(d.pop("payload_json"))
-        d["result"] = json.loads(d["result_json"]) if d.pop("result_json") else None
+        result = d.pop("result_json")
+        d["result"] = json.loads(result) if result else None
         return d
 
     def outbox_attempt(self, key: str) -> None:
@@ -287,8 +318,11 @@ class Store:
                        (state,) if state else ())
         return [self.approval(r["approval_id"]) for r in rows]
 
-    def mark_approval_done(self, approval_id: str) -> None:
-        self._x("UPDATE approvals SET state='done' WHERE approval_id=? AND state='approved'", (approval_id,))
+    def close_approval(self, approval_id: str, state: str) -> None:
+        self._x("UPDATE approvals SET state=? WHERE approval_id=? AND state='approved'", (state, approval_id))
+
+    def set_approval_args(self, approval_id: str, args: dict) -> None:
+        self._x("UPDATE approvals SET args_json=? WHERE approval_id=?", (json.dumps(args), approval_id))
 
     # ---- events -------------------------------------------------------------------------------------
 

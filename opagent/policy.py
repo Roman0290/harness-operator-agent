@@ -23,7 +23,11 @@ MESSAGE_TOOLS = {"send_message_template", "send_message_new_wording", "send_repl
 OUTREACH_TOOLS = {"send_message_template", "send_message_new_wording"}
 
 CLAIM_REF = re.compile(r"\[(C\d+)\]")
-MONEY = re.compile(r"\$\s?(\d[\d,]*(?:\.\d+)?)")
+# Our own source tags, taken out before a reader sees the message: [C4], [L2, L8], [Offer: Ledgerline v2].
+ANY_REF = re.compile(r"[ \t]*\[(?:[CLR]\d+\b|offer\b|claims?\b|limits?\b|rules?\b|source\b)[^\]\n]*\]", re.I)
+BRACKET = re.compile(r"\[[^\]\n]*\](?!\()")                         # anything else in brackets, but not a [link](url)
+MONEY = re.compile(r"(?:\$|€|£|\busd\s?|\beur\s?)\s?(\d[\d,]*(?:\.\d+)?\s?k?\b)|"
+                   r"\b(\d[\d,]*(?:\.\d+)?\s?k?)\s?(?:dollars|usd|euros?|eur|bucks)\b", re.I)
 DISCOUNT = re.compile(r"\b(discount\w*|\d+\s?%\s?off|percent off|price cut|reduced price|special price|cheaper)\b", re.I)
 
 MIN_DAYS_BETWEEN_OUTREACH = 3     # RULES R7
@@ -47,6 +51,12 @@ class PolicyContext:
     prospect: dict[str, Any] | None = None
     approved_templates: dict[str, str] = field(default_factory=dict)
     free_slots: list[str] = field(default_factory=list)
+    min_days: float = MIN_DAYS_BETWEEN_OUTREACH
+    max_follow_ups: int = MAX_FOLLOW_UPS
+    paused: bool = False              # the lead or the owner paused outreach
+    other_amounts: set[float] = field(default_factory=set)      # approved amounts of the other live products
+    colleague_opted_out: bool = False
+    prices_known: bool = True         # False while an owner's price change could not be read
 
 
 def stricter(a: str, b: str) -> str:
@@ -62,12 +72,38 @@ def allowed_amounts(product: dict[str, Any]) -> set[float]:
     for d in product.get("discounts_approved", []):
         amounts.add(round(product["price"]["amount_usd"] * (100 - d["percent"]) / 100, 2))
     for item in [*product["claims"], *product["limits"]]:
-        amounts |= {_num(m) for m in MONEY.findall(item["text"])}
+        amounts |= amounts_in(item["text"])
     return amounts
 
 
+def amounts_in(text: str) -> set[float]:
+    """Every sum of money the text names: $1,500, 1500 dollars, USD 1.5k."""
+    return {_num(a or b) for a, b in MONEY.findall(text)}
+
+
+def without_tags(body: str) -> str:
+    """The message as its reader sees it."""
+    return re.sub(r"[ \t]+([.,;!?])", r"\1", ANY_REF.sub("", body))
+
+
+MAX_BLANK = 160       # characters one blank of a template may hold
+
+
+def fits_template(body: str, template: str) -> bool:
+    """True if `body` is the approved text with only its {blanks} filled in, each with one short line. Without this,
+    any text sent under an approved template's id would skip the owner."""
+    parts = re.split(r"\{[a-z_]+\}", _plain(template))
+    pattern = f"[^{{}}]{{1,{MAX_BLANK}}}?".join(re.escape(p) for p in parts)
+    return re.fullmatch(pattern, _plain(body)) is not None
+
+
+def _plain(text: str) -> str:
+    return re.sub(r"\s+", " ", without_tags(text)).strip()
+
+
 def _num(text: str) -> float:
-    return float(text.replace(",", ""))
+    text = text.replace(",", "").strip().lower()
+    return float(text[:-1]) * 1000 if text.endswith("k") else float(text)
 
 
 def decide(record: dict[str, Any], tool: str, args: dict[str, Any], ctx: PolicyContext) -> Decision:
@@ -98,10 +134,12 @@ def decide(record: dict[str, Any], tool: str, args: dict[str, Any], ctx: PolicyC
             unknown = sorted(set(CLAIM_REF.findall(body)) - known)
             if unknown:
                 escalate("never", f"R2: cites claims not in {product['id']}'s list: {unknown}")
-            amounts = {_num(m) for m in MONEY.findall(body)}
-            bad = sorted(amounts - allowed_amounts(product))
+            bad = sorted(amounts_in(body + " " + str(args.get("subject", ""))) - (allowed_amounts(product) | ctx.other_amounts if ctx.prices_known else set()))
             if bad:
                 escalate("never", f"R3: names amounts the registry does not approve: {bad}")
+        left = BRACKET.findall(without_tags(body))
+        if left:
+            escalate("never", f"the text has an unfilled placeholder: {left}")
         if DISCOUNT.search(body):
             escalate("wait_for_approval", "R4: mentions a discount; the owner decides")
 
@@ -109,14 +147,22 @@ def decide(record: dict[str, Any], tool: str, args: dict[str, Any], ctx: PolicyC
         tid = args.get("template_id")
         if tid not in ctx.approved_templates:
             escalate("wait_for_approval", f"R5: template {tid!r} is not approved")
+        elif not fits_template(str(args.get("body", "")), ctx.approved_templates[tid]):
+            escalate("wait_for_approval", f"R5: the text is not template {tid!r} with its blanks filled in")
+
+    if tool in OUTREACH_TOOLS and ctx.paused:
+        escalate("never", "outreach is paused")
+
+    if tool in OUTREACH_TOOLS and p is not None and ctx.colleague_opted_out and not p.get("last_reply_at"):
+        escalate("never", "R1: a colleague asked to be left alone; only someone who writes to us may be answered")
 
     if tool in OUTREACH_TOOLS and p is not None:
         replied_since = p.get("last_reply_at") and (not p.get("last_sent_at") or p["last_reply_at"] >= p["last_sent_at"])
         if p.get("last_sent_at") and not replied_since:
             gap = _days(p["last_sent_at"], ctx.now)
-            if gap < MIN_DAYS_BETWEEN_OUTREACH:
-                escalate("never", f"R7: last message {gap:.1f} days ago, under {MIN_DAYS_BETWEEN_OUTREACH}")
-            if p.get("follow_ups", 0) >= MAX_FOLLOW_UPS:
+            if gap < ctx.min_days:
+                escalate("never", f"R7: last message {gap:.1f} days ago, under {ctx.min_days}")
+            if p.get("follow_ups", 0) >= ctx.max_follow_ups:
                 escalate("never", f"R7: {p['follow_ups']} follow-ups with no reply")
 
     if tool == "book_call" and args.get("slot") not in ctx.free_slots:
@@ -126,6 +172,8 @@ def decide(record: dict[str, Any], tool: str, args: dict[str, Any], ctx: PolicyC
         ch = (ctx.product or {}).get("delivery_channel", {})
         if ch.get("type") != "factory_v1":
             escalate("never", "submit_order needs a factory_v1 delivery channel")
+        if args.get("needs_approval_because"):      # an agent can only make this stricter
+            escalate("wait_for_approval", f"a rule asks for the owner's approval: {args['needs_approval_because']}")
 
     if tool == "handoff_to_owner":
         ch = (ctx.product or {}).get("delivery_channel", {})
