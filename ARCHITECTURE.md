@@ -87,7 +87,8 @@ is refused (B46). Showing the lead the messages would also have worked, and woul
 
 ## How things enter the system
 
-- **A product:** one file in `registries/products/`. Research reads every live product, so it is sold from the next run.
+- **A product:** one file in `registries/products/`. Research reads every live product, so it is sold from the next run. [A test](tests/test_new_product.py) adds one file
+  and takes that product through research, outreach, conversation and pilot to one placed order.
 - **A price or rule:** the entry, with a new version and a lineage line. Entries are read again at every run, and waiting messages that
   break the new fact are withdrawn.
 - **An agent:** one record with its triggers, tools and context.

@@ -125,7 +125,20 @@ def cost() -> str:
         out.append(f"**{title}** ({', '.join(u['model'])}; {u['sources cut']} context sources were cut to fit)\n\n" + table(
             ["agent", "model calls", "largest context we built", "tokens read", "tokens written", "at list price"],
             [*rows, ["**all**", t[0], "", f"{t[1]:,}", f"{t[2]:,}", f"**${t[3]:.4f}**"]]))
-    return "\n".join(out)
+    return "\n".join([*out, "**The sales run, each day and agent** (list price)\n\n" + daily(lines(TRACES / "sales"))])
+
+
+def daily(trace: list[dict[str, Any]]) -> str:
+    """The same calls as the table above it, by simulated day, so the two totals can be compared."""
+    usd: dict[str, Counter] = defaultdict(Counter)
+    for e in trace:
+        if e.get("step") == "model" and e.get("outcome") != "model_failed":
+            usd[e["at"][:10]][e["agent"]] += e["usd"]
+    agents = sorted({a for d in usd.values() for a in d})
+    show = lambda x: f"${x:.4f}" if x else "–"
+    rows = [[day, *(show(d[a]) for a in agents), show(sum(d.values()))] for day, d in sorted(usd.items())]
+    return table(["day", *agents, "all"], [*rows, ["**all**", *(show(sum(d[a] for d in usd.values())) for a in agents),
+                                                   f"**{show(sum(sum(d.values()) for d in usd.values()))}**"]])
 
 
 PARTS = {"sales": sales, "market-week": market, "evals": evals, "cost": cost}
