@@ -13,6 +13,7 @@ def test_a_qualified_prospect_starts_outreach(world):
 
 def test_two_research_tasks_in_one_run_are_both_queued(world):
     rt, script = world["rt"], world["script"]
+    rt.services.market.entries = [{"id": "a"}, {"id": "b"}]
     script.add("lead", Action("assign_task", {"event": "research_requested", "company_id": "a"}),
                Action("assign_task", {"event": "research_requested", "company_id": "b"}))
     rt.run("lead", {"id": "day1", "kind": "daily_08_00"})

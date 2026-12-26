@@ -14,6 +14,7 @@ import logging
 import os
 import re
 import threading
+import time
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from pathlib import Path
 from typing import Any
@@ -136,7 +137,8 @@ def read_env_file(path: Path) -> dict[str, str]:
 
 # What the little credit we have is spent on when most work runs on the free model: the words customers read.
 PAID_AGENTS = ("conversation",)
-READ_AT_MOST = 0.008
+RESCUED = ("conversation", "pilot")        # a customer is waiting: paid for when the free model gives no answer
+KEPT_FOR_READING = 0.009   # USD customer messages may not touch: two owner changes, read at their longest
 FREE_TRIES, FREE_TIMEOUT_S = 3, 60
 CALL_AT_MOST = 0.004       # USD, one Haiku call at its longest; kept back for each call so the limit is never reached
 
@@ -172,11 +174,12 @@ class ClaudeModel:
         self.only = only        # a model that replaces the one in every record, except as below
         self.paid_usd = paid_usd        # with `only`: how much PAID_AGENTS may spend on their own model first
         self.hedge_s = 20.0         # how long the free model may take before a second request is sent
+        self.free_from = 0.0        # when a free model whose daily limit is used up answers again (epoch seconds)
         self._lock = threading.Lock()
 
-    def _reserve(self, usd: float) -> bool:
+    def _reserve(self, usd: float, leaving: float = 0.0) -> bool:
         with self._lock:
-            if self.paid_usd < usd:
+            if self.paid_usd < usd + leaving:
                 return False
             self.paid_usd -= usd
             return True
@@ -184,6 +187,9 @@ class ClaudeModel:
     @classmethod
     def from_env(cls, env_file: Path = Path(".env")) -> "ClaudeModel":
         env = {**read_env_file(env_file), **{k: v for k, v in os.environ.items() if v}}
+        if env.get("OPAGENT_MODEL") == "claude-code":      # the owner's own Claude plan, for their own runs
+            from opagent.claude_code import ClaudeCode
+            return cls(ClaudeCode(), effort="medium")
         if env.get("ANTHROPIC_API_KEY"):
             return cls(anthropic.Anthropic(api_key=env["ANTHROPIC_API_KEY"], timeout=120))
         if env.get("OPENROUTER_API_KEY"):
@@ -197,14 +203,21 @@ class ClaudeModel:
         ask = (cfg["max_tokens_per_step"], SYSTEM.format(purpose=record["role"]["purpose"]),
                [{"name": n, **TOOLS[n]} for n in names], context.instructions)
         content = None
-        if self.only and record["identity"]["id"] in PAID_AGENTS and self._reserve(CALL_AT_MOST):
+        if self.only and record["identity"]["id"] in PAID_AGENTS and self._reserve(CALL_AT_MOST, KEPT_FOR_READING):
             try:
                 content, proposal = self._create(cfg["name"], *ask)
                 self._reserve(proposal.usd - CALL_AT_MOST)      # give back what was not used
             except ModelError as e:
                 log.warning("the paid model failed, using the free one: %s", e)
         if content is None:
-            content, proposal = self._create(self.only or cfg["name"], *ask)
+            try:
+                content, proposal = self._create(self.only or cfg["name"], *ask)
+            except ModelError as e:
+                if not (self.only and record["identity"]["id"] in RESCUED and self._reserve(CALL_AT_MOST)):
+                    raise
+                log.warning("the free model failed, using the paid one: %s", e)
+                content, proposal = self._create(cfg["name"], *ask)
+                self._reserve(proposal.usd - CALL_AT_MOST)
             if self.only and record["identity"]["id"] in PAID_AGENTS:
                 content = [*content, *self._second_look(content, proposal, ask)]
 
@@ -253,10 +266,12 @@ class ClaudeModel:
         """Read `text` into one JSON object that fits `schema`."""
         ask = (max_tokens, system, [{"name": "record", "description": "Record what the text says.", "input_schema": schema}], text)
         content = None
-        if self.only and self._reserve(READ_AT_MOST):       # everything rests on this: the free model misread prices
+        price_in, price_out = PRICES.get(name, (0.0, 0.0))
+        at_most = ((max_tokens + THINKING_ROOM) * price_out + len(system + text + json.dumps(schema)) / 3 * price_in) / 1e6
+        if self.only and self._reserve(at_most):       # everything rests on this: the free model misread prices
             try:
                 content, spent = self._create(name, *ask)
-                self._reserve(spent.usd - READ_AT_MOST)
+                self._reserve(spent.usd - at_most)
             except ModelError as e:
                 log.warning("the paid model failed, using the free one: %s", e)
         if content is None:
@@ -298,6 +313,8 @@ class ClaudeModel:
     def _create(self, name: str, max_tokens: int, system: str, tools: list, user: str) -> tuple[list, Proposal]:
         if name not in PRICES:
             raise ModelError(f"no price for model {name}, so its cost cap cannot hold", retry=False)
+        if name == FREE and time.time() < self.free_from:
+            raise ModelError("the free model's daily limit is used up", retry=True)
         try:
             response = self._send(name)(
                 model="anthropic/" + re.sub(r"-(\d+)-(\d+)$", r"-\1.\2", name)
@@ -306,7 +323,12 @@ class ClaudeModel:
                 output_config={"effort": self.effort},
                 system=system, tools=tools, messages=[{"role": "user", "content": user}],
             )
-        except (anthropic.RateLimitError, anthropic.InternalServerError, anthropic.APIConnectionError) as e:
+        except anthropic.RateLimitError as e:
+            if name == FREE and "per-day" in str(e):        # asking again before the reset only repeats this
+                reset = re.search(r"X-RateLimit-Reset\D+(\d{13})", str(e))
+                self.free_from = int(reset.group(1)) / 1000 if reset else time.time() + 600
+            raise ModelError(f"model service unavailable: {type(e).__name__}", retry=True) from e
+        except (anthropic.InternalServerError, anthropic.APIConnectionError) as e:
             raise ModelError(f"model service unavailable: {type(e).__name__}", retry=True) from e
         except anthropic.APIStatusError as e:
             if e.status_code in (401, 402, 403, 408):      # no credit or a bad key: a person fixes it, and the work waits

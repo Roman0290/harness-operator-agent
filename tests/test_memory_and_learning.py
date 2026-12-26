@@ -124,3 +124,11 @@ def test_an_order_is_followed_until_it_ends(world):
         rt.poll_orders()
     kinds = [e["payload"]["id"] for e in rt.store.unprocessed_events() if e["kind"] == "order_status_changed"]
     assert kinds == ["order:amara:queued", "order:amara:building", "order:amara:live"]
+
+
+def test_an_opt_out_recorded_after_forgetting_leaves_nothing_about_the_person(world):
+    rt, script = world["rt"], world["script"]
+    script.add("conversation", Action("forget_person", {}), Action("mark_opted_out", {"reason": "She wrote: delete everything."}))
+    rt.ingest(reply("amara", "Delete everything you hold about me.", "f-9"))
+    rt.tick()
+    assert rt.store.recall("prospect", "amara") == [] and rt.store.prospect("amara")["opted_out"] == 1

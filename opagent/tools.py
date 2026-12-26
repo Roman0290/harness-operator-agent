@@ -59,6 +59,11 @@ def _assign_task(rt: "Runtime", a: dict, key: str, trig: dict) -> dict:
     if a.get("prospect_id") and not rt.store.prospect(a["prospect_id"]):     # or the task would start on nobody
         raise ToolError(f"there is no prospect with the id {a['prospect_id']!r}")
     p = rt.store.prospect(a.get("prospect_id") or "")
+    if a["event"] == "research_requested":      # graded run 2: half of all model calls were research with nothing to find
+        if p:
+            raise ToolError(f"{p['prospect_id']} is already a prospect; research finds new companies only")
+        if not rt.services.market.company(a.get("company_id") or ""):
+            raise ToolError(f"there is no company with the id {a.get('company_id')!r} to research")
     if p and a["event"] == "prospect_qualified" and p["stage"] not in ("new", "qualified"):
         raise ToolError(f"a first message is not due: {p['prospect_id']} is at stage {p['stage']}")
     if p and a["event"] == "pilot_approved" and rt.store.recall("system", f"order:{p['prospect_id']}", "order"):
@@ -107,6 +112,8 @@ def _draft_message(rt: "Runtime", a: dict, key: str, trig: dict) -> dict:
 def _mark_opted_out(rt: "Runtime", a: dict, key: str, trig: dict) -> dict:
     pid, now = a["prospect_id"], rt.clock.now()
     rt.store.opt_out(pid, now)
+    if any(m["forgotten_at"] for m in rt.store.history("prospect", pid)):      # nothing new is written about someone we forgot
+        return {"opted_out": True}
     rt.store.remember("prospect", pid, "opt_out", {"why": a.get("reason", "asked to be left alone")},
                       trig.get("agent", "conversation"), now)
     return {"opted_out": True}

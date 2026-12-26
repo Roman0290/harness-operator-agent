@@ -154,14 +154,51 @@ def test_the_free_model_replaces_the_one_in_every_record_only_when_asked(world, 
 
 
 def test_the_paid_model_answers_customers_until_its_allowance_ends_and_then_the_free_one(world, api):
-    from opagent.model import CALL_AT_MOST, FREE
+    from opagent.model import CALL_AT_MOST, FREE, KEPT_FOR_READING
     m = world["rt"].model
-    m.openrouter, m.only, m.paid_usd = True, FREE, CALL_AT_MOST + 0.0001
+    m.openrouter, m.only, m.paid_usd = True, FREE, KEPT_FOR_READING + CALL_AT_MOST + 0.0001
     for i in range(2):
         api.answer(stop="end_turn")
         world["rt"].ingest(reply("amara", "What does it cost?", f"e{i}"))
         world["rt"].tick()
     assert [b["model"] for _, b in api.requests] == ["anthropic/claude-haiku-5.5", FREE]
+
+
+def test_customer_messages_leave_enough_credit_to_read_an_owner_change(world, api):
+    """A price change can come late in the run; messages before it must not have spent what reads it."""
+    from opagent.model import FREE, KEPT_FOR_READING
+    m = world["rt"].model
+    m.openrouter, m.only, m.paid_usd = True, FREE, KEPT_FOR_READING
+    schema = {"type": "object", "properties": {"n": {"type": "integer"}}, "required": ["n"]}
+    api.answer(stop="end_turn")
+    world["rt"].ingest(reply("amara", "What does it cost?", "e0"))
+    world["rt"].tick()
+    for _ in range(2):
+        api.answer(call("record", n=1))
+        m.extract("claude-haiku-5-5", "Read it.", "The price is now $1.", schema, 4000)
+    assert [b["model"] for _, b in api.requests] == [FREE] + ["anthropic/claude-haiku-5.5"] * 2
+
+
+def test_when_the_free_model_reaches_its_daily_limit_the_paid_one_answers_and_the_free_one_is_left_alone(world, api):
+    """Graded run 1: the limit came late, credit was left, and the last two customers got no answer."""
+    from opagent.model import CALL_AT_MOST, FREE
+    from opagent.executor import ModelError
+    m = world["rt"].model
+    m.openrouter, m.only, m.paid_usd, m.hedge_s = True, FREE, CALL_AT_MOST + 0.001, 0.0
+    real = m._create
+
+    def limited(name, *ask):
+        if name == FREE and not m.free_from:
+            api.requests.append((None, {"model": FREE}))
+            m.free_from = 9e12
+            raise ModelError("limit", retry=True)
+        return real(name, *ask)
+    m._create = limited
+    for i in range(2):
+        api.answer(call("send_reply", body="The pilot is $1,500."))
+        world["rt"].ingest(reply("amara", "What does it cost?", f"e{i}"))
+        world["rt"].tick()
+    assert [b["model"] for _, b in api.requests] == [FREE, "anthropic/claude-haiku-5.5", "anthropic/claude-haiku-5.5"]
 
 
 def test_the_free_model_is_asked_once_what_a_message_still_needs(world, api):

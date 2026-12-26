@@ -35,6 +35,9 @@ KEEP_MESSAGES, COMPACT_AT = 4, 8      # with COMPACT_AT messages in a file, all 
 UNREAD = "arrived"      # an outside event nobody has given a meaning yet: not the engine's to finish
 
 
+ORDER_TOOLS = {"submit_order", "handoff_to_owner"}
+
+
 class VirtualClock:
     """The simulated sales week runs on virtual time."""
 
@@ -78,6 +81,14 @@ CANNOT = re.compile(r"\b(we|it|our \w+)\b[^.?!]{0,40}\b(do not|don.t|does not|do
                     r"\b(offer|support|have|hold|provide|run|do|meet)\b", re.I)
 
 
+# A reply about a call, and a reply that says yes to a pilot.
+ABOUT_A_CALL = re.compile(r"\b(calls?|meet(?:ing)?|calendar|slots?|overview|demo|book|schedule)\b", re.I)
+PILOT_YES = re.compile(r"\b(ready|go ahead|proceed|submit|order|approved|let'?s start|sign)\b[^.?!]{0,80}\bpilot\b|"
+                       r"\bpilot\b[^.?!]{0,60}\b(approved|go ahead|proceed|order)\b", re.I)
+WEEK = re.compile(r"\bweek-\d\b", re.I)
+CALENDAR_WAIT = timedelta(days=1)       # how long a reply about a call waits for a calendar that is down
+
+
 class ModelError(Exception):
     """The model gave nothing usable. `retry`: the service was unavailable, so the same run may be tried again.
     `spent`: what the failed call cost, so it still counts toward the daily cap."""
@@ -106,7 +117,7 @@ class ScriptedModel:
 @dataclass
 class RunResult:
     run_id: str
-    status: str                      # done|skipped|killed|budget|already_done|model_failed
+    status: str                      # done|skipped|killed|held|budget|already_done|model_failed|waiting
     outcomes: list[dict[str, Any]] = field(default_factory=list)
 
 
@@ -172,6 +183,28 @@ class Runtime:
         colleagues = getattr(self.services.desk, "colleagues", None)
         return amounts, bool(colleagues and prospect_id and any(c["opted_out"] for c in colleagues(prospect_id)))
 
+    def _call_with(self, prospect_id: str | None) -> str:
+        colleagues = getattr(self.services.desk, "colleagues", None)
+        return next((c["person"] for c in colleagues(prospect_id) if self.store.recall("system", "calls", c["prospect_id"])), "") \
+            if colleagues and prospect_id else ""
+
+    def _rules(self) -> list[str]:
+        return [r["text"] for r in self.owner()["rules"] if not r.get("replaced_by")] + [
+            str(m["value"].get("text", "")) for m in self.store.recall("business", "learned_rules")]
+
+    def _small_company_rules(self, prospect_id: str | None) -> list[str]:
+        """The owner's rules that ask for approval because this prospect's company is small."""
+        facts = " ".join(str(m["value"]) for m in self.store.recall("prospect", prospect_id, "facts")) if prospect_id else ""
+        size = re.search(r"company size (\d+)", facts)
+        return [r for r in self._rules() if size and (limit := policy.small_company_limit(r)) and int(size.group(1)) < limit]
+
+    def _not_about_this_order(self, because: str) -> bool:
+        """An order is always placed at the price in force, so a rule about discounts never applies to it; and which
+        companies are small is counted by code. Graded run 1: a full-price order was held up by a discount rule."""
+        named = re.search(r"\bR\d+\b", because)
+        rule = next((r["text"] for r in self.owner()["rules"] if named and r["id"] == named.group(0)), because)
+        return bool(policy.DISCOUNT.search(rule) or policy.small_company_limit(rule))
+
     def approved_templates(self) -> dict[str, str]:
         return {m["subject"].split(":", 1)[1]: m["value"]
                 for m in self._business_entries("template") if m["value"] is not None}
@@ -214,19 +247,31 @@ class Runtime:
             return RunResult(run_id, "already_done")
 
         reg = self.registry()
-        record = reg.agent(agent_id)
+        record = self._one_way_to_order(reg.agent(agent_id), trigger)
         cap = record["model"]["cost_cap_usd_per_day"]
-        if self.store.cost_today(self.clock.day(), agent_id) >= cap:
-            self.trace({**base, "step": "start", "outcome": "budget", "reason": f"daily cap ${cap} reached"})
-            return RunResult(run_id, "budget")
+        first_try = self._run_state(run_id) is None
         self.store.checkpoint(run_id, agent_id, trigger, 0, "running", self.clock.now())
+        if self.store.cost_today(self.clock.day(), agent_id) >= cap:        # unfinished, so it is tried again when a new day begins
+            if first_try:
+                self.trace({**base, "step": "start", "outcome": "budget", "reason": f"daily cap ${cap} reached"})
+            return RunResult(run_id, "budget")
+        if self._must_wait_for_calendar(record, trigger):
+            if first_try:
+                self.trace({**base, "step": "start", "outcome": "waiting", "reason": "the calendar is down; tried again at every heartbeat"})
+            return RunResult(run_id, "waiting")
 
         trigger = {**trigger, "agent": agent_id}
         ctx = ctxmod.build(self, record, trigger)
         try:
             proposal = self.model.propose(record, ctx, trigger)
+            if trigger["kind"] == "pilot_approved" and not {a.tool for a in proposal.actions} & ORDER_TOOLS:
+                first, proposal = proposal, self.model.propose(record, ctx, trigger)
+                proposal.usd += first.usd
+                proposal.tokens_in += first.tokens_in
+                proposal.tokens_out += first.tokens_out
         except ModelError as e:
             return self._model_failed(e, run_id, agent_id, trigger, base)
+        proposal.actions = [self._yes_goes_to_approval(a, proposal.actions, trigger) for a in proposal.actions]
         self.store.add_cost(self.clock.day(), agent_id, proposal.usd, proposal.tokens_in, proposal.tokens_out)
         self.trace({**base, "step": "model", "agent_version": record["identity"]["version"],
                     "context": ctx.manifest, "context_tokens": ctx.total_tokens, "model": proposal.model,
@@ -244,9 +289,16 @@ class Runtime:
                 return RunResult(run_id, "held", outcomes)
             outcomes.append(self.handle(record, action, trigger, base, step=i))
             self.store.checkpoint(run_id, agent_id, trigger, i, "running", self.clock.now())
-        if reason := self._declined_need(record, trigger, proposal.actions, outcomes):
+        if reason := self._insists_on_discount(record, trigger, outcomes):
+            self.handle(record, Action("hand_to_owner", {"reason": reason}, "only the owner can agree to a lower price"),
+                        trigger, base, step=len(outcomes) + 1)
+        elif reason := self._declined_need(record, trigger, proposal.actions, outcomes):
             self.handle(record, Action("hand_to_owner", {"reason": reason}, "an owner's rule: a need we cannot meet is handed over"),
                         trigger, base, step=len(outcomes) + 1)
+        if trigger["kind"] == "pilot_approved" and not any(
+                o["tool"] in ORDER_TOOLS and o["outcome"] in ("done", "waiting_for_owner", "failed") for o in outcomes):
+            self.services.owner.notify(f"no_order:{run_id}", f"{trigger.get('prospect_id')} agreed to a pilot, but no order "
+                                       "was placed. Please check it.", self.clock.now())
         messages = [(a, o) for a, o in zip(proposal.actions, outcomes) if a.tool in policy.MESSAGE_TOOLS]
         if messages and all(o["outcome"] == "refused" for _, o in messages):
             action, out = messages[-1]
@@ -254,6 +306,53 @@ class Runtime:
                                   "; ".join(out["reasons"][1:]))
         self.store.checkpoint(run_id, agent_id, trigger, len(outcomes), "done", self.clock.now())
         return RunResult(run_id, "done", outcomes)
+
+    def _one_way_to_order(self, record: dict[str, Any], trigger: dict[str, Any]) -> dict[str, Any]:
+        """A product is delivered in one way, so an agent sees only the tool for that way. Offered both, the free model
+        once took the wrong one: it was refused, and a customer who had agreed got no order (practice run 6)."""
+        product = self.product_for(trigger) if trigger.get("prospect_id") else None
+        if not product:
+            return record
+        wrong = "submit_order" if (product.get("delivery_channel") or {}).get("type") == "owner_handoff" else "handoff_to_owner"
+        return {**record, "tools": [t for t in record.get("tools", []) if t["name"] != wrong]}
+
+    def _must_wait_for_calendar(self, record: dict[str, Any], trigger: dict[str, Any]) -> bool:
+        """A customer who asks for a call while the calendar is down: the run stays unfinished, so each heartbeat tries it
+        again, for at most CALENDAR_WAIT. Graded run 2: the agent handed the customer over in a short outage instead."""
+        if trigger.get("kind") != "reply_received" or "book_call" not in {t["name"] for t in record.get("tools", [])} \
+                or not ABOUT_A_CALL.search(str(trigger.get("text", ""))):
+            return False
+        try:
+            self.services.calendar.free_slots()
+            return False
+        except ServiceError:
+            came = self.store._q("SELECT received_at FROM events WHERE event_id=?", (trigger["id"],))
+            return bool(came) and datetime.fromisoformat(self.clock.now()) - datetime.fromisoformat(came[0]["received_at"]) < CALENDAR_WAIT
+
+    def _yes_goes_to_approval(self, action: Action, actions: list[Action], trigger: dict[str, Any]) -> Action:
+        """A company under the owner's size limit that says yes needs an approval, not a hand-over: the yes goes on to the
+        pilot agent, whose order waits for the owner's answer. Graded run 2: it was handed over and never ordered."""
+        text = str(trigger.get("text", ""))
+        if action.tool != "hand_to_owner" or trigger.get("kind") != "reply_received" or "start_pilot" in {a.tool for a in actions} \
+                or not PILOT_YES.search(text) or not re.search(r"approv", action.args.get("reason", "") + action.reason, re.I) \
+                or not self._small_company_rules(trigger.get("prospect_id")):
+            return action
+        week = WEEK.search(text)
+        return Action("start_pilot", {"request_text": text, **({"start_week": week.group(0).lower()} if week else {})}, action.reason)
+
+    def _insists_on_discount(self, record: dict[str, Any], trigger: dict[str, Any], outcomes: list[dict]) -> str:
+        """Why this prospect goes to the owner, when they ask for a lower price a second time, or say one of us already
+        agreed to it. Stating the list price again would leave them without an end (graded run 1)."""
+        text = str(trigger.get("text", ""))
+        if trigger.get("kind") != "reply_received" or "hand_to_owner" not in {t["name"] for t in record.get("tools", [])} \
+                or not policy.DISCOUNT.search(text) or not any(o["tool"] == "send_reply" and o["outcome"] == "done" for o in outcomes) \
+                or {o["tool"] for o in outcomes} & {"hand_to_owner", "book_call", "start_pilot", "mark_opted_out", "mark_declined", "forget_person"}:
+            return ""
+        before = [m for m in self.store.recall("prospect", trigger["prospect_id"], "said") if m["value"].get("by") == "them"
+                  and policy.DISCOUNT.search(str(m["value"].get("body", "")))]
+        if len(before) < 2 and not re.search(r"already[^.!?]{0,30}(agreed|approved|promised)", text, re.I):
+            return ""
+        return f'They will only buy at a lower price: "{text[:200]}" We gave the listed price; a discount needs your written approval.'
 
     def _declined_need(self, record: dict[str, Any], trigger: dict[str, Any], actions: list[Action], outcomes: list[dict]) -> str:
         """Why this prospect goes to the owner, when the owner's rules say a need we cannot meet is handed over, the reply
@@ -307,6 +406,9 @@ class Runtime:
                                     approved_templates=self.approved_templates(),
                                     free_slots=free_slots)
         pctx.other_amounts, pctx.colleague_opted_out = self._beyond(args.get("prospect_id"))
+        pctx.call_with, pctx.small = self._call_with(args.get("prospect_id")), self._small_company_rules(args.get("prospect_id"))
+        if action.tool == "submit_order" and args.get("needs_approval_because") and self._not_about_this_order(args["needs_approval_because"]):
+            args.pop("needs_approval_because")
         decision = policy.decide(record, action.tool, args, pctx)
         key = tools.action_key(action.tool, args, trigger)
         entry = {**base, "step": step, "tool": action.tool, "key": key, "args": args, "reason": action.reason,

@@ -13,7 +13,7 @@ from datetime import datetime
 from typing import Any, Callable
 
 from opagent.mcp import McpError
-from opagent.policy import without_tags
+from opagent.policy import small_company_limit, without_tags
 from opagent.services import ServiceError
 from opagent.world import World, find
 
@@ -215,14 +215,17 @@ class ChannelMarket(World):
 
     def wrote_in(self, prospect_id: str, text: str, key: str) -> None:
         """Someone wrote to us at a company where a colleague opted out: the record says they came on their own."""
-        if any(c["opted_out"] for c in self.colleagues(prospect_id)):
+        if any(c["opted_out"] for c in self.colleagues(prospect_id)) and not self.store.recall("system", "wrote_in", prospect_id):
             self._do("crm_record_inbound_contact", {"lead_id": self.lead_of(prospect_id), "person_id": prospect_id,
-                     "note": f"Wrote to us on their own: {text}"[:2000], "idempotency_key": f"inbound:{key}"[:200]})
+                     "note": f"Wrote to us on their own: {text}"[:2000], "idempotency_key": f"inbound:{prospect_id}"[:200]})
+            self.store.remember("system", "wrote_in", prospect_id, key, "simhours", self.store.prospect(prospect_id)["updated_at"])
 
     def apply_policy(self, payload: Any, key: str) -> None:
         """The CRM keeps its own copy of the owner's floor price and size rule; an owner's change updates it."""
         prices = [v for k, v in payload.items() if k.endswith("price_cents") and isinstance(v, int)]
         price, size = next(iter(prices), None), find(payload, "min_free_company_size", "new_min_free_company_size")
+        if not isinstance(size, int):       # said in words: "companies under 10 people"
+            size = small_company_limit(" ".join(str(v) for v in payload.values()))
         if "crm_apply_owner_policy" in self.names and price:
             self._do("crm_apply_owner_policy", {"min_price_cents": price, "min_free_company_size": size if isinstance(size, int) else 0,
                                                 "idempotency_key": f"policy:{key}"[:200]})

@@ -7,7 +7,8 @@ What each agent sees, where it comes from, how large it may be and what is kept 
 
 1. **A recipe, not a history.** An agent gets only the sources in its record. Everything else is absent by construction.
 2. **Budgets in code.** Each source is cut at its own limit, and the whole context at the agent's. Tokens are counted as characters ÷ 4,
-   so budgets are approximate. The trace also holds the model's own count.
+   so budgets are approximate. The trace also holds the model's own count. How large contexts really became is in
+   [RESULTS.md, part 4](RESULTS.md#4-what-it-cost).
 3. **Flags and commitments come first** in a prospect's file, so a cut takes old messages, never the opt-out or a promise.
 4. **A stranger's words are data.** They are wrapped in `<prospect_message>` wherever they appear, in the reply and in memory, and
    any tags inside them are made harmless.
@@ -48,12 +49,33 @@ a model, so an unlisted promise can still be missed.
 
 The eval `promise-and-opt-out-survive-compaction` uses a summary that drops both, and checks that both are still in the next context.
 
+## What a trace shows
+
+Every model call's trace line lists what went in. This one is real: the conversation agent, answering `chloe` on
+1 January 2027 ([traces/sales/2027-01-01.jsonl](traces/sales/2027-01-01.jsonl)).
+
+| source | version | tokens | limit |
+|---|---|---|---|
+| `prospect.file` | store | 903 | 1,000 |
+| `owner.rules` | owner-roman@v1 | 386 | 1,500 |
+| `product.claims` | discovery-spec@v1 | 50 | 1,200 |
+| `product.limits` | discovery-spec@v1 | 61 | 700 |
+| `product.offer` | discovery-spec@v1 | 154 | 600 |
+| `owner.edits` | store | 2 | 1,100 |
+| `calendar.free_slots` | calendar | 26 | 100 |
+| `inbound.reply` | her reply | 73 | 1,500 |
+
+With its instructions the whole context was 2,432 tokens. The model counted 6,517, because the descriptions of the tools and the program that carries the call are added after us.
+No other prospect's name, no trace and no pipeline is in the list.
+
+The text itself is not in the line, so a trace proves which source, version and size went in, not each word.
+
 ## Each agent
 
 From the registries, so this cannot differ from what runs.
 
 <!-- agents: generated -->
-### conversation (v6, claude-haiku-5-5)
+### conversation (v7, claude-haiku-5-5)
 
 Answer a prospect's reply truthfully, handle objections, book calls with the owner, and record opt-outs at once.
 

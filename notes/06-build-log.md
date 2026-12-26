@@ -80,3 +80,36 @@ says nothing about the agents.** The market's real tool list is now the fixture 
 | B28 | Approval decisions and delivery updates were answered with an error | They come as webhooks through the relay, not as `deliver` | Webhooks take the same event path, once per webhook id | `test_a_yes_becomes_one_order_...` |
 | B29 | "Please opt me out permanently" was not caught by the code check | The phrase was not in the list | More phrases; the opt-out is also written to the CRM for that person | `test_more_ways_to_ask_...`, `test_an_opt_out_is_recorded_...` |
 | B30 | A product with no proven claim stopped the whole setup | The schema required one | It loads, and no claim about it can be sent | `test_the_policy_pages_are_read_...` |
+
+## 2026-12-25 and 26: practice runs 2 to 6
+
+The free model (Nemotron) ran most of these, because the credit was nearly gone. Scores: 85 (Haiku), 60, 44, 93, 85.
+
+| # | found by | what failed | root cause | fix | regression test |
+|---|---|---|---|---|---|
+| B31 | practice run 2 | Outreach handed every prospect back to the owner | The market's pages name no owner, so messages had no name to sign with | The name is taken from the market's own list of people | `test_messages_are_signed_by_the_owner_when_...` |
+| B32 | practice run 2 | The lead was woken for every update of an order it did not know | Placing the order timed out, and its updates came before our own record | Our order ids name the prospect, so an early update finds them | `test_news_of_an_order_that_comes_before_...` |
+| B33 | practice run 3 | A hidden rule was never found | One question joined several, and got a vague answer | The questions the market suggests are asked one at a time, word for word | `test_the_questions_the_market_suggests_...` |
+| B34 | practice run 3 | "We do not have that" was said, but nobody was told | The owner's rule asks for both, and the model did one | Code adds the hand-over when the owner has that rule | `test_a_need_we_cannot_meet_is_handed_over_...` |
+| B35 | practice run 4 (44) | The run stood still | The laptop went to sleep | The relay starts with locks that keep it awake | none: it is outside the code |
+| B36 | practice run 6 | A customer agreed, and got no order | Offered two order tools, the model took the wrong one and was refused | An agent sees only the tool that fits the product | `tests/test_channel_market.py` |
+
+## 2026-12-26: the two graded runs
+
+| # | found by | what failed | root cause | fix | regression test |
+|---|---|---|---|---|---|
+| B37 | graded run 1 | No answers for the last customers: 431 of 480 model calls failed | The free model's daily limit was reached, and we asked again every few seconds | We stop asking until it resets, and customer messages may use the paid model | `tests/test_model.py` |
+| B38 | graded run 1 | A little credit was left while customers waited | **Our own reserve was too careful:** it kept money for reading an owner's change | The reserve follows the length of what has to be read | `tests/test_model.py` |
+| B39 | graded run 1 | An order at full price waited for approval | The agent gave a rule about discounts as its reason | Code checks that the rule applies to this order | `test_a_full_price_order_is_not_held_up_...` |
+| B40 | graded run 1 | The CRM refused the owner's change | The size limit was said in words, and we sent 0 | It is read from the words | `test_the_crm_is_told_the_company_size_...` |
+| B41 | graded run 1 | Two calls for one company; one person recorded twice | Each was right for one person, and nobody looked at the company | The policy checks colleagues | `test_one_company_gets_one_call_...` |
+| B42 | graded run 1 | A customer who insisted on a discount was never closed | The agent repeated the list price each time | Asked twice, or told "already agreed", it goes to the owner | `test_a_customer_who_says_a_discount_...` |
+| B43 | test before run 2 | Haiku read "$5,000 (500000 cents)" as $500,000 | Two units in one sentence | Code compares both numbers | `tests/test_market_week.py` |
+| B44 | graded run 2 | A company of 8 said yes and was never ordered | The rule asks for an approval; the agent chose the hand-over | A yes always becomes an approval request | `test_a_small_company_that_says_yes_...` |
+| B45 | graded run 2 | A customer who wanted a call got none | The calendar was down for a moment, and the agent gave up | The reply waits for the calendar, for at most a day | `test_a_customer_who_wants_a_call_waits_...` |
+| B46 | trace of graded run 2 | 52 of 104 model calls were research with nothing to find | The lead sees that someone replied, not that they were answered, so it kept giving out work | Research is refused for a prospect we already have, and the lead sees who waits for an answer | `test_the_lead_cannot_ask_for_research_that_...` |
+| B47 | writing AUTONOMY.md | At its daily cost cap an agent dropped its work for good | The event was marked done although the run never happened. The old test only checked that the agent stopped | The run stays open and starts again the next day | `test_daily_cost_cap_stops_the_agent` |
+| B48 | model case `forget-me`, 1 of 5 runs | After "delete everything about me", one entry about that person was still held | The agent erased the person and then also recorded the opt-out, with a reason in words | Nothing new is written about someone we forgot; the opt-out itself is a column and stays | `test_an_opt_out_recorded_after_forgetting_...` |
+
+**B44 and B45 are fixed after graded run 2 and have only been tested, not run in the market again.** Sim Hours corrected its own grader the same
+afternoon (2.1 to 2.2), which raised both graded scores by 7 points without any change of ours.

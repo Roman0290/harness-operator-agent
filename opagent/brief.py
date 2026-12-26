@@ -82,6 +82,15 @@ def _whole(value: float, what: str) -> int:
     return int(value)
 
 
+def in_dollars(value: float | None, text: str) -> float | None:
+    """A price a model copied from the text in cents ("$5,000 (500000 cents)"), as dollars. Both numbers are in the text,
+    so the check that a price is really there cannot tell them apart."""
+    if value is None or float(value) in amounts_in(text):
+        return value
+    cents = {float(n.replace(",", "")) for pair in re.findall(r"(\d[\d,]*) cents|_cents\W+(\d[\d,]*)", text) for n in pair if n}
+    return value / 100 if float(value) in cents else value
+
+
 def _named(value: float, text: str) -> bool:
     """The number is in the text, as money or as a plain number."""
     plain = {float(n.replace(",", "")) for n in re.findall(r"\d[\d,]*(?:\.\d+)?", text) if n.strip(",")}
@@ -147,6 +156,7 @@ def write_entries(found: dict[str, Any], text: str, run_id: str, day: str, regis
         relax(registry_dir / "agents", [t for t, needed in (("send_message_new_wording", found["messages_need_approval"]),
                                                              ("submit_order", found["orders_need_approval"])) if not needed])
     for p in found["products"]:
+        p = p | {k: in_dollars(p[k], text) for k in ("price_amount", "pilot_amount")}
         for what, amount in (("price", p["price_amount"]), ("pilot price", p["pilot_amount"])):
             if amount is not None and not _named(amount, text):
                 raise RegistryError(f"{p['name']}: the {what} {amount} is not in the brief")
@@ -226,6 +236,7 @@ def write_change(found: dict[str, Any], message: str, day: str, registry_dir: Pa
         changed[path] = entry
 
     for p in found["prices"]:
+        p = p | {"amount": in_dollars(p["amount"], message)}
         product = reg.products.get(p["product_id"])
         if not product or not _named(p["amount"], message):
             raise RegistryError(f"cannot apply the price change {p}: unknown product, or not in the message")

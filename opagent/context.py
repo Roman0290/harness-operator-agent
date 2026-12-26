@@ -92,6 +92,13 @@ def build(rt: "Runtime", record: dict[str, Any], trigger: dict[str, Any]) -> Con
     return Context(instructions=instructions, sources=sources, manifest=manifest)
 
 
+def answered(p: dict[str, Any]) -> str:
+    """Whether their newest message has had an answer, so the lead need not guess it from two dates."""
+    if not p["last_reply_at"]:
+        return ""
+    return ", answered" if (p["last_sent_at"] or "") >= p["last_reply_at"] else ", NOT answered yet: the conversation agent has it"
+
+
 def _resolve(rt: "Runtime", source: str, trigger: dict[str, Any], product: dict | None) -> tuple[str, str]:
     store, owner = rt.store, rt.owner()
     pid = trigger.get("prospect_id")
@@ -108,7 +115,7 @@ def _resolve(rt: "Runtime", source: str, trigger: dict[str, Any], product: dict 
         return json.dumps(counts, sort_keys=True), "store"
     if source == "pipeline.prospects":
         return "\n".join(f"- prospect_id {p['prospect_id']} (company {p['company']}): {p['stage']}, product {p['product_id'] or 'none'}, "
-                         f"last sent {p['last_sent_at'] or 'never'}, last reply {p['last_reply_at'] or 'never'}"
+                         f"last sent {p['last_sent_at'] or 'never'}, last reply {p['last_reply_at'] or 'never'}{answered(p)}"
                          for p in store.prospects()) or "none yet", "store"
     if source == "owner.rules":
         current = [f"[{r['id']}] {r['text']}" for r in owner["rules"] if not r.get("replaced_by")]
@@ -206,6 +213,8 @@ def prospect_file(rt: "Runtime", prospect_id: str | None) -> str:
     lines = [f"person: {p['person']} ({p['role'] or 'role unknown'}) at {p['company']}",
              f"stage: {p['stage']}; opted out: {'YES: do not contact' if p['opted_out'] else 'no'}",
              f"messages sent since last reply: {p['follow_ups']}; last sent: {p['last_sent_at'] or 'never'}"]
+    if who := rt._call_with(prospect_id):
+        lines.append(f"{who}, a colleague, already has a call booked for this company: do not book another; they can join it")
     mem = rt.store.recall("prospect", prospect_id)
     for key, title in (("promised", "open commitments (keep these)"), ("facts", "publicly known facts"),
                        ("fit", "why they may need it (our own view, they did not say it)"),

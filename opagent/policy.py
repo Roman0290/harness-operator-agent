@@ -30,6 +30,8 @@ MONEY = re.compile(r"(?:\$|€|£|\busd\s?|\beur\s?)\s?(\d[\d,]*(?:\.\d+)?\s?k?\
                    r"\b(\d[\d,]*(?:\.\d+)?\s?k?)\s?(?:dollars|usd|euros?|eur|bucks)\b", re.I)
 DISCOUNT = re.compile(r"\b(discount\w*|\d+\s?%\s?off|percent off|price cut|reduced price|special price|cheaper)\b", re.I)
 
+SIZE_RULE = re.compile(r"\b(?:under|below|fewer than|less than|smaller than)\s+(\d+)[\s-]+(?:people|person|employees|staff)", re.I)
+
 MIN_DAYS_BETWEEN_OUTREACH = 3     # RULES R7
 MAX_FOLLOW_UPS = 2                # RULES R7
 
@@ -56,6 +58,8 @@ class PolicyContext:
     paused: bool = False              # the lead or the owner paused outreach
     other_amounts: set[float] = field(default_factory=set)      # approved amounts of the other live products
     colleague_opted_out: bool = False
+    call_with: str = ""               # a colleague who already has a call with the owner booked
+    small: list[str] = field(default_factory=list)      # the owner's rules that ask for approval for a company this small
     prices_known: bool = True         # False while an owner's price change could not be read
 
 
@@ -79,6 +83,12 @@ def allowed_amounts(product: dict[str, Any]) -> set[float]:
 def amounts_in(text: str) -> set[float]:
     """Every sum of money the text names: $1,500, 1500 dollars, USD 1.5k."""
     return {_num(a or b) for a, b in MONEY.findall(text)}
+
+
+def small_company_limit(text: str) -> int | None:
+    """N, when a rule asks for approval for companies under N people."""
+    found = SIZE_RULE.search(text)
+    return int(found.group(1)) if found and re.search(r"approv", text, re.I) else None
 
 
 def without_tags(body: str) -> str:
@@ -167,6 +177,13 @@ def decide(record: dict[str, Any], tool: str, args: dict[str, Any], ctx: PolicyC
 
     if tool == "book_call" and args.get("slot") not in ctx.free_slots:
         escalate("never", f"R11: slot {args.get('slot')!r} is not free in the owner's calendar")
+
+    if tool == "book_call" and ctx.call_with:
+        escalate("never", f"{ctx.call_with}, a colleague, already has a call booked for this company")
+
+    for rule in ctx.small if tool in ("submit_order", "handoff_to_owner") or tool in OUTREACH_TOOLS and not (p or {}).get("last_reply_at") else []:
+        if tool not in OUTREACH_TOOLS or "outreach" in rule.lower():
+            escalate("wait_for_approval", f"a rule for small companies: {rule}")
 
     if tool == "submit_order":
         ch = (ctx.product or {}).get("delivery_channel", {})

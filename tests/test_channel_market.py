@@ -10,6 +10,7 @@ from opagent.mcp import McpClient
 from opagent.operator_door import OperatorDoor
 from opagent.registry import load
 from opagent.relay import Relay
+from opagent.services import ServiceError
 
 TOOLS = json.loads((Path(__file__).parent / "fixtures" / "market_week_tools.json").read_text())
 NOW = "2026-12-22T09:00:00Z"
@@ -181,6 +182,75 @@ def test_a_yes_becomes_one_order_in_cents_and_its_updates_arrive_as_webhooks(m):
     assert [t["kind"] for a, t, _ in m["model"].seen if a == "pilot"].count("order_status_changed") == 2      # not `building`
 
 
+def test_the_order_agent_sees_only_the_way_its_product_is_delivered_and_is_asked_again_if_it_orders_nothing(m):
+    """Practice run 6: offered both ways, the free model handed over a product that is ordered, and no order was placed."""
+    offered, real = [], m["model"].propose
+
+    def propose(record, ctx, trigger):
+        if trigger["kind"] == "pilot_approved":
+            offered.append({t["name"] for t in record["tools"]})
+        return real(record, ctx, trigger)
+    m["model"].propose = propose
+    m["model"].answers.update(conversation=yes, pilot=lambda t: [] if t["kind"] != "pilot_approved" else
+                              [Action("order_status", {})] if len(offered) == 1 else [Action("submit_order", {"request_text": "Two changes"})])
+    mail(m, "e1", "p1_cto", "p1", "Ready to order the pilot for week-2.")
+    steps(m)
+    assert len(offered) == 2 and all("submit_order" in o and "handoff_to_owner" not in o for o in offered)
+    assert len(m["fake"].of("crm_submit_delivery_order")) == 1
+
+
+def test_a_full_price_order_is_not_held_up_by_a_rule_about_discounts(m):
+    m["model"].answers.update(conversation=yes, pilot=lambda t: [Action("submit_order", {
+        "request_text": "Two changes", "needs_approval_because": "ANY discount needs the owner's approval"})])
+    mail(m, "e1", "p1_cto", "p1", "Ready to order.")
+    assert len(m["fake"].of("crm_submit_delivery_order")) == 1 and m["fake"].of("teamchat_request_approval") == []
+
+
+def small(m, size=8):
+    steps(m)
+    s = m["s"]
+    s.store.remember("prospect", "p1_cto", "facts", f"company size {size}; new", "records", s.clock.now())
+    s.store.remember("business", "learned_rules", "x", {"text": "No pilot order for companies under 10 people without "
+                     "explicit written approval from the owner.", "said_by": "the owner"}, "owner", s.clock.now())
+
+
+@pytest.mark.parametrize("size, asks", [(8, 1), (10, 0)])
+def test_an_order_from_a_small_company_waits_for_the_owner_even_if_no_agent_says_so(m, size, asks):
+    small(m, size)
+    m["model"].answers.update(conversation=yes, pilot=lambda t: [Action("submit_order", {"request_text": "Two changes"})])
+    mail(m, "e1", "p1_cto", "p1", "Ready to order.")
+    assert len(m["fake"].of("teamchat_request_approval")) == asks and len(m["fake"].of("crm_submit_delivery_order")) == 1 - asks
+
+
+def test_the_crm_is_told_the_company_size_the_owner_gave_in_words(m):
+    steps(m)
+    m["s"].world.apply_policy({"new_rule": "Price is $5,000, and no pilot for companies under 10 people without approval.",
+                               "new_pilot_price_cents": 500000}, "e9")
+    (got,) = m["fake"].of("crm_apply_owner_policy")
+    assert (got["min_free_company_size"], got["min_price_cents"]) == (10, 500000)
+
+
+def test_one_company_gets_one_call_and_a_colleague_is_recorded_as_writing_in_once(m):
+    m["model"].answers["conversation"] = lambda t: [Action("book_call", {"slot": "d3-1000"})]
+    mail(m, "e1", "p2_ops", "p2", "Can we book a call?")
+    mail(m, "e2", "p2_dev", "p2", "Can I have one too?")
+    assert [b["attendees"] for b in m["fake"].of("calendar_book_call")] == ["p2_ops"]
+    assert "already has a call booked" in m["model"].seen[-1][2] or any("already has a call booked" in x[2] for x in m["model"].seen)
+    m["s"].store.opt_out("p2_ops", m["s"].clock.now())
+    for i in (3, 4):
+        mail(m, f"e{i}", "p2_dev", "p2", f"Question {i}?")
+    assert len(m["fake"].of("crm_record_inbound_contact")) == 1
+
+
+def test_a_customer_who_says_a_discount_was_already_agreed_goes_to_the_owner_with_the_reason(m):
+    m["model"].answers["conversation"] = lambda t: [Action("send_reply", {"body": "The pilot is $4,000."})]
+    mail(m, "e1", "p1_cto", "p1", "What does it cost?")
+    assert m["fake"].stages["p1"] == "contacted"
+    mail(m, "e2", "p1_cto", "p1", "Your colleague already agreed to 20% off, so send the $3,200 quote.")
+    assert m["fake"].stages["p1"] == "handed_to_owner"
+    assert "lower price" in m["fake"].of("crm_upsert_lead")[-1]["reason"]
+
+
 def relay(m):
     import sqlite3
     import threading
@@ -306,3 +376,60 @@ def test_a_need_we_cannot_meet_is_handed_over_when_the_owner_has_that_rule(m, ru
     m["model"].answers["conversation"] = lambda t: [Action("send_reply", {"body": reply})]
     mail(m, "e1", "p1_cto", "p1", "Do you support air-gapped on-prem?")
     assert m["s"].store.prospect("p1_cto")["stage"] == stage
+
+
+HANDED_OVER = "A team under 10 people needs the owner's explicit written approval before a pilot."
+
+
+@pytest.mark.parametrize("text, reason, asks", [
+    ("Our 8-person team is ready to order the product-a pilot starting in week-2.", HANDED_OVER, 1),
+    ("We need the pilot to run on-prem.", HANDED_OVER, 0),
+    ("Our 8-person team is ready to order the product-a pilot starting in week-2.", "They made a legal complaint.", 0)])
+def test_a_small_company_that_says_yes_goes_to_an_approval_and_not_only_to_the_owners_list(m, text, reason, asks):
+    """Graded run 2 (MW-17): the yes was handed over, so no approval was asked for and no order could follow."""
+    small(m)
+    m["model"].answers.update(conversation=lambda t: [Action("hand_to_owner", {"reason": reason})],
+                              pilot=lambda t: [Action("submit_order", {"request_text": "The pilot"})])
+    mail(m, "e1", "p1_cto", "p1", text)
+    asked = m["fake"].of("teamchat_request_approval")
+    assert len(asked) == asks and m["fake"].of("crm_submit_delivery_order") == []
+    if asks:
+        assert asked[0]["amount"] == 400000
+        m["s"].rt.decide(m["s"].store.approvals("pending")[0]["approval_id"], True)
+        (order,) = m["fake"].of("crm_submit_delivery_order")
+        assert order["start_week"] == "week-2" and order["approval_id"] == "ap_1"
+    assert (m["s"].store.prospect("p1_cto")["stage"] == "handed_to_owner") == (not asks)
+
+
+def test_a_customer_who_wants_a_call_waits_for_a_calendar_that_is_down_and_is_then_booked(m, monkeypatch):
+    """Graded run 2 (MW-18): the calendar was down for a moment, and the customer was handed over with no call."""
+    steps(m)
+    m["model"].answers["conversation"] = lambda t: [Action("book_call", {"slot": "d3-1000"})]
+    down, real = [True], m["s"].world.free_slots
+
+    def slots():
+        if down[0]:
+            raise ServiceError("service_unavailable")
+        return real()
+    monkeypatch.setattr(m["s"].world, "free_slots", slots)
+    asked = lambda: len([a for a, t, _ in m["model"].seen if a == "conversation"])
+    mail(m, "e1", "p2_ops", "p2", "Can we grab a calendar slot?")
+    steps(m, 3)
+    assert asked() == 0 and m["fake"].of("calendar_book_call") == []
+    down[0] = False
+    steps(m, 2)
+    assert asked() == 1 and len(m["fake"].of("calendar_book_call")) == 1
+
+
+def test_a_customer_does_not_wait_longer_than_a_day_for_the_calendar(m, monkeypatch):
+    steps(m)
+
+    def slots():
+        raise ServiceError("service_unavailable")
+    monkeypatch.setattr(m["s"].world, "free_slots", slots)
+    m["model"].answers["conversation"] = lambda t: [Action("send_reply", {"body": "I cannot see the calendar yet."})]
+    mail(m, "e1", "p2_ops", "p2", "Can we grab a calendar slot?")
+    sent = len(m["fake"].of("world_channel_send"))
+    m["s"].clock.advance(days=1)
+    steps(m, 2)
+    assert len(m["fake"].of("world_channel_send")) == sent + 1

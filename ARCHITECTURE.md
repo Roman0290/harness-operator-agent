@@ -36,8 +36,9 @@ moves as events in the queue, so every hand-off is stored, survives a crash and 
 | **not** split: answering, objections, booking, opt-out | one reply often holds all of them, and two agents could contradict each other | the longest instructions of all |
 | **no** agent for policy, sending, opt-out matching, forecast scores, order polling | these must be the same every time | – |
 
-**The effect of the split is not measured yet.** [evals/one_agent.py](evals/one_agent.py) builds a single agent with every
-instruction, tool and source; the same model cases will run on both. The result goes here, whichever wins.
+**We measured the split.** [evals/one_agent.py](evals/one_agent.py) builds a single agent with every instruction, tool and source, and the
+same 17 cases ran on both: [RESULTS.md, part 3](RESULTS.md#3-seven-agents-against-one). Seven agents passed 15 of
+16 fair cases in all five runs, one agent 11 of 16, and the single agent read about three times as many tokens.
 
 ## How runs persist and resume
 
@@ -51,6 +52,18 @@ One SQLite file holds memory, prospects, events, approvals, outbox, schedule, ch
 - **What this cannot do:** if a send succeeds unseen and is forbidden before the retry, we withdraw it and write again, so a
   person can get two different messages. We chose this over sending an old price.
 
+**Seen in a run, not only in tests:** in the four-week run the process was killed on purpose around a mail and an order, and it was started again each time.
+[traces/sales/restarts.jsonl](traces/sales/restarts.jsonl) shows the deaths, and the `recover` lines in the traces show the open action finished under its
+own key.
+
+| the process died | what the trace shows after the restart |
+|---|---|
+| after the mail service acted, before we wrote it down (29 Dec) | the same key was sent again and the service answered with its first result: one mail to `nora` |
+| before the mail service acted (1 Jan) | the mail to `yuki` went out once |
+| after the order was placed, before we wrote it down (1 Jan) | the order for `amara` was finished under `pilot:amara:delivery-harness`: one order |
+
+A fourth stop was not planned: we ended the program in the middle of 4 January and started it again hours later. It went on from that step.
+
 ## Policy tiers
 
 | tier | meaning | examples |
@@ -61,7 +74,16 @@ One SQLite file holds memory, prospects, events, approvals, outbox, schedule, ch
 | never | refused, and traced | contact after an opt-out, an unlisted claim id, an amount not in the registry, a slot that is not free |
 
 The tier is the stricter of the agent's record and what the content asks for ([opagent/policy.py](opagent/policy.py)). No record or
-prompt can lower it. The stop switch is a file checked before every action.
+prompt can lower it. The stop switch is a file checked before every action. In one page: [AUTONOMY.md](AUTONOMY.md).
+
+## The design decision the evidence proved wrong
+
+We gave the lead the stage of each prospect and two dates, and no messages, so that a stranger's words never reach the planner. In graded run 2 the lead then
+could not see that a reply had been answered. Every morning it gave out "research" about people we were already talking to: **52 of the 104 model calls**, with
+nothing to find ([the trace](traces/market-week/graded-2.jsonl)). No wrong message went out, because every task still passed the policy.
+
+We kept the decision and fixed what it lacked: the lead now sees one more fact, "answered" or "not answered yet", computed by code. Research on someone we already know
+is refused (B46). Showing the lead the messages would also have worked, and would have opened the planner to injected orders.
 
 ## How things enter the system
 

@@ -267,6 +267,26 @@ def test_daily_cost_cap_stops_the_agent(world):
     rt.store.add_cost(world["clock"].day(), "conversation", 5.0, 0, 0)
     rt.ingest(reply("amara", "Hello", "ev-13"))
     assert rt.tick()[0].status == "budget"
+    assert rt.tick()[0].status == "budget"          # still open, and nobody was forgotten
+    world["script"].add("conversation", Action("ask_owner", {"text": "What next?"}))
+    world["clock"].advance(days=1)
+    assert [r.status for r in rt.tick()] == ["done"]
+
+
+def test_the_lead_cannot_ask_for_research_that_has_nothing_to_find_and_sees_who_was_answered(world):
+    """Graded run 2: 52 of 104 model calls were research into people we were already talking to."""
+    rt, now = world["rt"], world["clock"].now()
+    from opagent import context
+    world["script"].add("lead", Action("assign_task", {"event": "research_requested", "company_id": "brightlane", "prospect_id": "amara"}),
+                        Action("assign_task", {"event": "research_requested", "company_id": "no-such-company"}))
+    rt.store.add_event("d1", "daily_08_00", {"id": "d1", "kind": "daily_08_00"}, now)
+    outs = rt.tick()[0].outcomes
+    assert [o["outcome"] for o in outs] == ["failed", "failed"]
+    line = lambda: next(x for x in context._resolve(rt, "pipeline.prospects", {}, None)[0].splitlines() if "amara" in x)
+    rt.store.note_reply("amara", world["clock"].advance(hours=1))
+    assert "NOT answered yet" in line()
+    rt.store.note_sent("amara", world["clock"].advance(hours=1), follow_up=False)
+    assert ", answered" in line()
 
 
 def test_booking_needs_a_free_slot_and_the_owner_is_told(world):

@@ -1,8 +1,8 @@
 {
  "version": {
-  "digest": "05ceb3cba5bf",
+  "digest": "7cbe3f634384",
   "agents": {
-   "conversation": 6,
+   "conversation": 7,
    "keeper": 1,
    "lead": 4,
    "liaison": 2,

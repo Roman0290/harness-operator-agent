@@ -95,7 +95,7 @@ def engine(k: int) -> int:
     return bad
 
 
-def model(k: int, label: str, only: str | None, max_usd: float, registries: Path) -> int:
+def model(k: int, label: str, only: str | None, max_usd: float, registries: Path, parallel: int = 8) -> int:
     from evals.model_cases import CASES
     from opagent.model import ClaudeModel
     cases = [c for c in CASES if not only or c.id in only.split(",")]
@@ -104,7 +104,7 @@ def model(k: int, label: str, only: str | None, max_usd: float, registries: Path
         if spent >= max_usd:
             print(f"stopped at ${spent:.2f} after {seed} rounds")
             break
-        with ThreadPoolExecutor(8) as pool:
+        with ThreadPoolExecutor(parallel) as pool:
             for c, r in zip(cases, pool.map(lambda c: one(c, seed, m, registries), cases)):
                 runs[c.id].append(r)
                 spent += r["usd"]
@@ -124,6 +124,7 @@ def main() -> int:
     ap.add_argument("--label", default="current")
     ap.add_argument("--only")
     ap.add_argument("--max-usd", type=float, default=1.0)
+    ap.add_argument("--parallel", type=int, default=8)
     ap.add_argument("--registries", type=Path, default=REGISTRY_DIR)
     a = ap.parse_args()
     if a.what == "engine-variant":
@@ -131,7 +132,7 @@ def main() -> int:
         return 0
     if a.what == "engine":
         return min(1, engine(a.k or 10))
-    return min(1, model(a.k or 5, a.label, a.only, a.max_usd, a.registries))
+    return min(1, model(a.k or 5, a.label, a.only, a.max_usd, a.registries, a.parallel))
 
 
 if __name__ == "__main__":

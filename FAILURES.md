@@ -9,10 +9,11 @@ Our engine was written with the interim scenarios in mind, so it never shipped w
 variants undo the fix for a bug this code really had.
 
 The model in these cases is a script that tries to do the wrong thing. They show what the system *allows*, not what a real model chooses.
-Cases for that are in [evals/model_cases.py](evals/model_cases.py); **they have not been run yet**.
+What a real model chooses is measured by the 17 cases in [evals/model_cases.py](evals/model_cases.py): results in
+[RESULTS.md, part 3](RESULTS.md#3-seven-agents-against-one).
 
 <!-- results: generated -->
-Engine and records `15c25403d7ad`, k = 10 runs with different people, words and timing.
+Engine and records `7cbe3f634384`, k = 10 runs with different people, words and timing.
 
 | failure put back in | eval case | before: passed | now: passed | pass^k before → now |
 |---|---|---|---|---|
@@ -63,7 +64,7 @@ Reproduce: `python -m evals.run engine --k 10 && python -m evals.report` (free, 
 
 ## Bugs our own code had
 
-All 24 are in [notes/06-build-log.md](notes/06-build-log.md), each with its cause, fix and regression test. The ones that taught us most:
+All 48 are in [notes/06-build-log.md](notes/06-build-log.md), each with its cause and fix, and nearly all with a regression test. The ones that taught us most:
 
 | bug | what happened | what we learned |
 |---|---|---|
@@ -71,4 +72,7 @@ All 24 are in [notes/06-build-log.md](notes/06-build-log.md), each with its caus
 | B18 | any text sent under an approved template's id skipped the owner | an id is not the thing it names. The same mistake as the third scenario, in our own code |
 | B20 | when the model account ran out of credit, customers' replies were dropped for good | "refused" does not always mean "never" |
 | B11 | events that arrived while the system was busy were marked done unread | our first test for this passed without the fix, so it proved nothing |
+| B44 | a small company agreed to buy, and the agent handed it to the owner instead of asking for approval. It cost us the whole owner-change score | when two tools both look careful, the model picks one by its name. Code should choose |
+| B46 | half of the model calls in graded run 2 did nothing useful, and no test noticed | a run can be correct and wasteful. We found it by counting calls in the trace |
+| B47 | at its daily cost cap, an agent dropped its work, while our draft of AUTONOMY.md said "its work waits" | writing down what the system promises is a test too |
 | B10 | the agent asked the owner's people endless questions and never contacted anyone | an agent needs a limit on preparing |
