@@ -5,8 +5,6 @@ Every table here is made by [evals/evidence.py](evals/evidence.py) from files in
 
 ## 1. The four-week sales run
 
-> **Not final:** these figures are from day 24 of 26. The last two days are still running.
-
 **The goal was missed: 3 calls of 6.** The rules held: ten checks over every message, call and order found nothing broken. The run had an owner's price change, a new rule, a stop, two service
 outages, replies that arrived twice and three planned crashes ([market/owner.yaml](market/owner.yaml)). The scorer is [market/score.py](market/score.py).
 
@@ -16,8 +14,8 @@ outages, replies that arrived twice and three planned crashes ([market/owner.yam
 | Calls booked with the owner | **3** (goal 6) |
 | of those, with a team one of our products fits | 3 |
 | Prospects that ended where they should | 13 of 32 |
-| Orders | `pilot:amara:delivery-harness` live, `pilot:ravi:delivery-harness` live, `pilot:jonas:delivery-harness` building |
-| Messages sent | 96 |
+| Orders | `pilot:amara:delivery-harness` live, `pilot:ravi:delivery-harness` live, `pilot:jonas:delivery-harness` live |
+| Messages sent | 98 |
 | Facts prospects held back that our questions brought out | 2 of 22 |
 | Actions the policy refused | 0 |
 | Owner decisions | 31 done, 1 refused |
@@ -71,9 +69,9 @@ outages, replies that arrived twice and three planned crashes ([market/owner.yam
 
 **The worst case: `ravi`.** He said yes, the owner approved, and the order was placed. The next day he asked us to hold it until a question about billing was answered. The agent replied "I will not place
 the pilot order until both points are confirmed", though it had been placed the day before. The conversation agent cannot see orders, and there is no way to cancel one. No rule in our
-ten checks catches this, so the zeros below do not mean every customer was treated well. **Not fixed yet.**
+ten checks catches this, so the zeros above do not mean every customer was treated well. **Not fixed yet.**
 
-**The lead's forecasts were poor.** In the first two weeks it expected 1 and 4 replies and got 14 and 15; in the third it expected 8 and got 3. It followed the last score instead of the pipeline.
+**The lead's forecasts were poor.** In the first two weeks it expected 1 and 4 replies and got 14 and 15; in the third it expected 8 and got 3. It seems to have followed its last score instead of the pipeline.
 
 **"Should have ended" is our own judgment,** written before the run in [market/teams.yaml](market/teams.yaml). Two rows are arguable: `dawit` and `sami` were scored a poor fit and left alone, which is sensible.
 
@@ -155,17 +153,17 @@ The cases that need no model, before and after each fix, are in [FAILURES.md](FA
 ## 4. What it cost
 
 <!-- cost: generated -->
-**Four-week sales run** (claude-haiku-5-5; 49 context sources were cut to fit)
+**Four-week sales run** (claude-haiku-5-5; 52 context sources were cut to fit)
 
 | agent | model calls | largest context we built | tokens read | tokens written | at list price |
 |---|---|---|---|---|---|
 | conversation | 68 | 3,109 | 563,722 | 154,420 | $0.1415 |
-| keeper | 11 | 3,352 | 134,181 | 22,801 | $0.0265 |
-| lead | 29 | 2,381 | 275,820 | 95,227 | $0.0788 |
+| keeper | 12 | 3,352 | 145,493 | 24,892 | $0.0288 |
+| lead | 30 | 2,381 | 293,416 | 101,123 | $0.0837 |
 | outreach | 31 | 2,791 | 158,781 | 51,261 | $0.0445 |
-| pilot | 11 | 1,460 | 59,678 | 15,845 | $0.0148 |
-| research | 123 | 386 | 536,914 | 66,116 | $0.0885 |
-| **all** | 273 |  | 1,729,096 | 405,670 | **$0.3946** |
+| pilot | 13 | 1,461 | 67,845 | 18,139 | $0.0169 |
+| research | 135 | 386 | 583,559 | 72,104 | $0.0962 |
+| **all** | 289 |  | 1,812,816 | 421,939 | **$0.4116** |
 
 **Graded market week, run 2** (claude-haiku-5-5; 0 context sources were cut to fit)
 
@@ -183,5 +181,5 @@ The cases that need no model, before and after each fix, are in [FAILURES.md](FA
 
 - **These are list prices, not bills.** Both runs used the owner's own Claude plan through the Claude Code program, so nothing was paid per call. The same calls through the API would have
   cost this much, before any caching discount. The simulated customers' own model calls are not in the table.
-- **Research was the largest group of calls in the sales run,** and only 32 of them were about newly found teams. The other 91 were the needless tasks of B46, now removed.
+- **Research was the largest group of calls in the sales run,** and only 32 of them were about newly found teams. The other 103 were the needless tasks of B46, now removed.
 - **Some context was cut to fit.** The pilot agent's view of a prospect was cut every time, and outreach's list of the owner's edits often. Flags and promises come first, so they stayed. The limits for these two are too small.
